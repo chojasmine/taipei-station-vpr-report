@@ -1,0 +1,237 @@
+[
+  {
+    "test_image": "test_m8_3.jpeg",
+    "test_rel_path": "test_images/test_m8_3.jpeg",
+    "note": "v1_原始DINOv2",
+    "best_node": "M8_EXIT",
+    "best_score": 0.6466,
+    "status": "模糊區間（進行二元驗證）",
+    "badge_color": "#d97706",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_25.jpeg",
+        "score": 0.6466,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_25.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_21.jpeg",
+        "score": 0.6326,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_21.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_8.jpeg",
+        "score": 0.6142,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_8.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_11.jpeg",
+        "score": 0.5584,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_11.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_10.jpeg",
+        "score": 0.5405,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_10.jpeg"
+      }
+    ],
+    "seq": 5
+  },
+  {
+    "test_image": "test_m8_2.jpeg",
+    "test_rel_path": "test_images/test_m8_2.jpeg",
+    "note": "v1_原始DINOv2",
+    "best_node": "M8_EXIT",
+    "best_score": 0.7098,
+    "status": "模糊區間（進行二元驗證）",
+    "badge_color": "#d97706",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_23.jpeg",
+        "score": 0.7098,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_23.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_14.jpeg",
+        "score": 0.6899,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_14.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE6.jpeg",
+        "score": 0.6695,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE6.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE16.jpeg",
+        "score": 0.661,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE16.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_7.jpeg",
+        "score": 0.6327,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_7.jpeg"
+      }
+    ],
+    "seq": 4
+  },
+  {
+    "test_image": "test_negative.jpeg",
+    "test_rel_path": "test_images/test_negative.jpeg",
+    "note": "v1_原始DINOv2",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.1648,
+    "status": "低置信度（無法識別）",
+    "badge_color": "#dc2626",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE1.jpeg",
+        "score": 0.1648,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE1.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE12.jpeg",
+        "score": 0.1592,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE12.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE29.jpeg",
+        "score": 0.1585,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE29.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE9.jpeg",
+        "score": 0.1576,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE9.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE13.jpeg",
+        "score": 0.1334,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE13.jpeg"
+      }
+    ],
+    "seq": 3
+  },
+  {
+    "test_image": "test_hsr.jpeg",
+    "test_rel_path": "test_images/test_hsr.jpeg",
+    "note": "v1_原始DINOv2",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.8865,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE28.jpeg",
+        "score": 0.8865,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE28.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE20.jpeg",
+        "score": 0.8132,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE20.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE11.jpeg",
+        "score": 0.7946,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE11.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE1.jpeg",
+        "score": 0.783,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE1.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "HSR_B1_GATE29.jpeg",
+        "score": 0.7827,
+        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE29.jpeg"
+      }
+    ],
+    "seq": 2
+  },
+  {
+    "test_image": "test_m8.jpeg",
+    "test_rel_path": "test_images/test_m8.jpeg",
+    "note": "v1_原始DINOv2",
+    "best_node": "M8_EXIT",
+    "best_score": 0.8036,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_7.jpeg",
+        "score": 0.8036,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_7.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_22.jpeg",
+        "score": 0.7676,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_22.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_23.jpeg",
+        "score": 0.7506,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_23.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_14.jpeg",
+        "score": 0.7234,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_14.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "M8_EXIT_11.jpeg",
+        "score": 0.7173,
+        "rel_path": "localization_images/M8_EXIT/M8_EXIT_11.jpeg"
+      }
+    ],
+    "seq": 1
+  }
+]
