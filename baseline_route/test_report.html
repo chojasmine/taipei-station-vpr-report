@@ -41,13 +41,524 @@
     <div class="thresholds">門檻：高 ≥ 0.75 / 模糊 ≥ 0.55</div>
   </div>
   <div class="summary">
-    <div class="stat">累計測試筆數<strong>5</strong></div>
-    <div class="stat" style="color:#16a34a;">高置信度<strong>2</strong></div>
-    <div class="stat" style="color:#d97706;">模糊區間<strong>2</strong></div>
-    <div class="stat" style="color:#dc2626;">低置信度<strong>1</strong></div>
+    <div class="stat">累計測試筆數<strong>12</strong></div>
+    <div class="stat" style="color:#16a34a;">高置信度<strong>4</strong></div>
+    <div class="stat" style="color:#d97706;">模糊區間<strong>3</strong></div>
+    <div class="stat" style="color:#dc2626;">低置信度<strong>5</strong></div>
     <button class="export-btn" onclick="exportMemos()">匯出所有備註 (.json)</button>
   </div>
   
+    <div class="record-card">
+        <div class="record-header">
+            <span class="title">test_m8_6.jpeg</span>
+            <span class="badge" style="background:#dc2626">低置信度（無法識別）</span>
+            <span class="note">v2_暗光DataAugmentation</span>
+            <span class="seq">測試順序：#12</span>
+        </div>
+        <div class="record-body">
+            <div class="query-box">
+                <img src="test_images/test_m8_6.jpeg" alt="test_m8_6.jpeg">
+                <div class="query-info">
+                    <div>預測地點：<strong>HSR_B1_GATE</strong></div>
+                    <div>最高相似度：<strong>0.4626</strong></div>
+                </div>
+            </div>
+            <div class="refs-box">
+                
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE20.jpeg" alt="HSR_B1_GATE20.jpeg">
+            <div class="ref-info">
+                <strong>Top 1</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4626</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE13.jpeg" alt="HSR_B1_GATE13.jpeg">
+            <div class="ref-info">
+                <strong>Top 2</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4464</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_22.jpeg" alt="M8_EXIT_22.jpeg">
+            <div class="ref-info">
+                <strong>Top 3</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.4319</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE14.jpeg" alt="HSR_B1_GATE14.jpeg">
+            <div class="ref-info">
+                <strong>Top 4</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4316</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_18.jpeg" alt="M8_EXIT_18.jpeg">
+            <div class="ref-info">
+                <strong>Top 5</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.4306</span>
+            </div>
+        </div>
+        
+            </div>
+            <div class="memo-box">
+                <label class="memo-label">
+                    備註
+                    <span class="save-hint">已自動儲存</span>
+                </label>
+                <textarea class="memo-input" data-key="vpr_memo_12_test_m8_6.jpeg" placeholder="例如：前景有藍衣路人遮擋、角度太偏、招牌反光..."></textarea>
+            </div>
+        </div>
+    </div>
+    
+    <div class="record-card">
+        <div class="record-header">
+            <span class="title">test_m8_6.jpeg</span>
+            <span class="badge" style="background:#dc2626">低置信度（無法識別）</span>
+            <span class="note">v1_原始DINOv2</span>
+            <span class="seq">測試順序：#11</span>
+        </div>
+        <div class="record-body">
+            <div class="query-box">
+                <img src="test_images/test_m8_6.jpeg" alt="test_m8_6.jpeg">
+                <div class="query-info">
+                    <div>預測地點：<strong>HSR_B1_GATE</strong></div>
+                    <div>最高相似度：<strong>0.4626</strong></div>
+                </div>
+            </div>
+            <div class="refs-box">
+                
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE20.jpeg" alt="HSR_B1_GATE20.jpeg">
+            <div class="ref-info">
+                <strong>Top 1</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4626</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE13.jpeg" alt="HSR_B1_GATE13.jpeg">
+            <div class="ref-info">
+                <strong>Top 2</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4464</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE14.jpeg" alt="HSR_B1_GATE14.jpeg">
+            <div class="ref-info">
+                <strong>Top 3</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4316</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_18.jpeg" alt="M8_EXIT_18.jpeg">
+            <div class="ref-info">
+                <strong>Top 4</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.4306</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE28.jpeg" alt="HSR_B1_GATE28.jpeg">
+            <div class="ref-info">
+                <strong>Top 5</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4249</span>
+            </div>
+        </div>
+        
+            </div>
+            <div class="memo-box">
+                <label class="memo-label">
+                    備註
+                    <span class="save-hint">已自動儲存</span>
+                </label>
+                <textarea class="memo-input" data-key="vpr_memo_11_test_m8_6.jpeg" placeholder="例如：前景有藍衣路人遮擋、角度太偏、招牌反光..."></textarea>
+            </div>
+        </div>
+    </div>
+    
+    <div class="record-card">
+        <div class="record-header">
+            <span class="title">test_negative_3.jpeg</span>
+            <span class="badge" style="background:#dc2626">低置信度（無法識別）</span>
+            <span class="note">v1_原始DINOv2</span>
+            <span class="seq">測試順序：#10</span>
+        </div>
+        <div class="record-body">
+            <div class="query-box">
+                <img src="test_images/test_negative_3.jpeg" alt="test_negative_3.jpeg">
+                <div class="query-info">
+                    <div>預測地點：<strong>HSR_B1_GATE</strong></div>
+                    <div>最高相似度：<strong>0.4661</strong></div>
+                </div>
+            </div>
+            <div class="refs-box">
+                
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE25.jpeg" alt="HSR_B1_GATE25.jpeg">
+            <div class="ref-info">
+                <strong>Top 1</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4661</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE7.jpeg" alt="HSR_B1_GATE7.jpeg">
+            <div class="ref-info">
+                <strong>Top 2</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4336</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE12.jpeg" alt="HSR_B1_GATE12.jpeg">
+            <div class="ref-info">
+                <strong>Top 3</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4329</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE6.jpeg" alt="HSR_B1_GATE6.jpeg">
+            <div class="ref-info">
+                <strong>Top 4</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4243</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE23.jpeg" alt="HSR_B1_GATE23.jpeg">
+            <div class="ref-info">
+                <strong>Top 5</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.4167</span>
+            </div>
+        </div>
+        
+            </div>
+            <div class="memo-box">
+                <label class="memo-label">
+                    備註
+                    <span class="save-hint">已自動儲存</span>
+                </label>
+                <textarea class="memo-input" data-key="vpr_memo_10_test_negative_3.jpeg" placeholder="例如：前景有藍衣路人遮擋、角度太偏、招牌反光..."></textarea>
+            </div>
+        </div>
+    </div>
+    
+    <div class="record-card">
+        <div class="record-header">
+            <span class="title">test_negative_2.jpeg</span>
+            <span class="badge" style="background:#dc2626">低置信度（無法識別）</span>
+            <span class="note">v1_原始DINOv2</span>
+            <span class="seq">測試順序：#9</span>
+        </div>
+        <div class="record-body">
+            <div class="query-box">
+                <img src="test_images/test_negative_2.jpeg" alt="test_negative_2.jpeg">
+                <div class="query-info">
+                    <div>預測地點：<strong>M8_EXIT</strong></div>
+                    <div>最高相似度：<strong>0.2461</strong></div>
+                </div>
+            </div>
+            <div class="refs-box">
+                
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_27.jpeg" alt="M8_EXIT_27.jpeg">
+            <div class="ref-info">
+                <strong>Top 1</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.2461</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_3.jpeg" alt="M8_EXIT_3.jpeg">
+            <div class="ref-info">
+                <strong>Top 2</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.2363</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_6.jpeg" alt="M8_EXIT_6.jpeg">
+            <div class="ref-info">
+                <strong>Top 3</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.2348</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_16.jpeg" alt="M8_EXIT_16.jpeg">
+            <div class="ref-info">
+                <strong>Top 4</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.1940</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_20.jpeg" alt="M8_EXIT_20.jpeg">
+            <div class="ref-info">
+                <strong>Top 5</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.1927</span>
+            </div>
+        </div>
+        
+            </div>
+            <div class="memo-box">
+                <label class="memo-label">
+                    備註
+                    <span class="save-hint">已自動儲存</span>
+                </label>
+                <textarea class="memo-input" data-key="vpr_memo_9_test_negative_2.jpeg" placeholder="例如：前景有藍衣路人遮擋、角度太偏、招牌反光..."></textarea>
+            </div>
+        </div>
+    </div>
+    
+    <div class="record-card">
+        <div class="record-header">
+            <span class="title">test_m8_5.jpeg</span>
+            <span class="badge" style="background:#16a34a">高置信度（確認起點位置）</span>
+            <span class="note">v1_原始DINOv2</span>
+            <span class="seq">測試順序：#8</span>
+        </div>
+        <div class="record-body">
+            <div class="query-box">
+                <img src="test_images/test_m8_5.jpeg" alt="test_m8_5.jpeg">
+                <div class="query-info">
+                    <div>預測地點：<strong>M8_EXIT</strong></div>
+                    <div>最高相似度：<strong>0.7841</strong></div>
+                </div>
+            </div>
+            <div class="refs-box">
+                
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_5.jpeg" alt="M8_EXIT_5.jpeg">
+            <div class="ref-info">
+                <strong>Top 1</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.7841</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_20.jpeg" alt="M8_EXIT_20.jpeg">
+            <div class="ref-info">
+                <strong>Top 2</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.7734</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_6.jpeg" alt="M8_EXIT_6.jpeg">
+            <div class="ref-info">
+                <strong>Top 3</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.7683</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_16.jpeg" alt="M8_EXIT_16.jpeg">
+            <div class="ref-info">
+                <strong>Top 4</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.7185</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_1.jpeg" alt="M8_EXIT_1.jpeg">
+            <div class="ref-info">
+                <strong>Top 5</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.6479</span>
+            </div>
+        </div>
+        
+            </div>
+            <div class="memo-box">
+                <label class="memo-label">
+                    備註
+                    <span class="save-hint">已自動儲存</span>
+                </label>
+                <textarea class="memo-input" data-key="vpr_memo_8_test_m8_5.jpeg" placeholder="例如：前景有藍衣路人遮擋、角度太偏、招牌反光..."></textarea>
+            </div>
+        </div>
+    </div>
+    
+    <div class="record-card">
+        <div class="record-header">
+            <span class="title">test_hsr_2.jpeg</span>
+            <span class="badge" style="background:#d97706">模糊區間（進行二元驗證）</span>
+            <span class="note">v1_原始DINOv2</span>
+            <span class="seq">測試順序：#7</span>
+        </div>
+        <div class="record-body">
+            <div class="query-box">
+                <img src="test_images/test_hsr_2.jpeg" alt="test_hsr_2.jpeg">
+                <div class="query-info">
+                    <div>預測地點：<strong>HSR_B1_GATE</strong></div>
+                    <div>最高相似度：<strong>0.6306</strong></div>
+                </div>
+            </div>
+            <div class="refs-box">
+                
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE25.jpeg" alt="HSR_B1_GATE25.jpeg">
+            <div class="ref-info">
+                <strong>Top 1</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.6306</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE14.jpeg" alt="HSR_B1_GATE14.jpeg">
+            <div class="ref-info">
+                <strong>Top 2</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.6239</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE28.jpeg" alt="HSR_B1_GATE28.jpeg">
+            <div class="ref-info">
+                <strong>Top 3</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.6201</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE20.jpeg" alt="HSR_B1_GATE20.jpeg">
+            <div class="ref-info">
+                <strong>Top 4</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.5898</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/HSR_B1_GATE/HSR_B1_GATE15.jpeg" alt="HSR_B1_GATE15.jpeg">
+            <div class="ref-info">
+                <strong>Top 5</strong><br>
+                HSR_B1_GATE<br>
+                <span class="score">0.5817</span>
+            </div>
+        </div>
+        
+            </div>
+            <div class="memo-box">
+                <label class="memo-label">
+                    備註
+                    <span class="save-hint">已自動儲存</span>
+                </label>
+                <textarea class="memo-input" data-key="vpr_memo_7_test_hsr_2.jpeg" placeholder="例如：前景有藍衣路人遮擋、角度太偏、招牌反光..."></textarea>
+            </div>
+        </div>
+    </div>
+    
+    <div class="record-card">
+        <div class="record-header">
+            <span class="title">test_m8_4.jpeg</span>
+            <span class="badge" style="background:#16a34a">高置信度（確認起點位置）</span>
+            <span class="note">v1_原始DINOv2</span>
+            <span class="seq">測試順序：#6</span>
+        </div>
+        <div class="record-body">
+            <div class="query-box">
+                <img src="test_images/test_m8_4.jpeg" alt="test_m8_4.jpeg">
+                <div class="query-info">
+                    <div>預測地點：<strong>M8_EXIT</strong></div>
+                    <div>最高相似度：<strong>0.8977</strong></div>
+                </div>
+            </div>
+            <div class="refs-box">
+                
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_25.jpeg" alt="M8_EXIT_25.jpeg">
+            <div class="ref-info">
+                <strong>Top 1</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.8977</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_21.jpeg" alt="M8_EXIT_21.jpeg">
+            <div class="ref-info">
+                <strong>Top 2</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.8033</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_8.jpeg" alt="M8_EXIT_8.jpeg">
+            <div class="ref-info">
+                <strong>Top 3</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.7913</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_11.jpeg" alt="M8_EXIT_11.jpeg">
+            <div class="ref-info">
+                <strong>Top 4</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.7908</span>
+            </div>
+        </div>
+        
+        <div class="ref-card">
+            <img src="localization_images/M8_EXIT/M8_EXIT_7.jpeg" alt="M8_EXIT_7.jpeg">
+            <div class="ref-info">
+                <strong>Top 5</strong><br>
+                M8_EXIT<br>
+                <span class="score">0.7861</span>
+            </div>
+        </div>
+        
+            </div>
+            <div class="memo-box">
+                <label class="memo-label">
+                    備註
+                    <span class="save-hint">已自動儲存</span>
+                </label>
+                <textarea class="memo-input" data-key="vpr_memo_6_test_m8_4.jpeg" placeholder="例如：前景有藍衣路人遮擋、角度太偏、招牌反光..."></textarea>
+            </div>
+        </div>
+    </div>
+    
     <div class="record-card">
         <div class="record-header">
             <span class="title">test_m8_3.jpeg</span>
