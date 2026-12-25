@@ -1,5 +1,1086 @@
 [
   {
+    "test_image": "test_hsr_3.jpeg",
+    "test_rel_path": "test_images/test_hsr_3.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.8184,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_2.jpeg",
+        "score": 0.8184,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_2.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_26.jpeg",
+        "score": 0.7977,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_26.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_22.jpeg",
+        "score": 0.7639,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_22.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_24.jpeg",
+        "score": 0.745,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_24.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_19.jpeg",
+        "score": 0.7448,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_19.jpeg"
+      }
+    ],
+    "seq": 42
+  },
+  {
+    "test_image": "test_hsr_4.jpeg",
+    "test_rel_path": "test_images/test_hsr_4.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.7538,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_3.jpeg",
+        "score": 0.7538,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_3.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_6.jpeg",
+        "score": 0.7332,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_6.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_16.jpeg",
+        "score": 0.7229,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_16.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_15.jpeg",
+        "score": 0.7179,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_15.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_20.jpeg",
+        "score": 0.6977,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_20.jpeg"
+      }
+    ],
+    "seq": 41
+  },
+  {
+    "test_image": "test_hsr_5.jpeg",
+    "test_rel_path": "test_images/test_hsr_5.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.8184,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_2.jpeg",
+        "score": 0.8184,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_2.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_26.jpeg",
+        "score": 0.8134,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_26.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_19.jpeg",
+        "score": 0.808,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_19.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_3.jpeg",
+        "score": 0.8057,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_3.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_21.jpeg",
+        "score": 0.8013,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_21.jpeg"
+      }
+    ],
+    "seq": 40
+  },
+  {
+    "test_image": "test_m8_10.jpeg",
+    "test_rel_path": "test_images/test_m8_10.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.9187,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_1.jpeg",
+        "score": 0.9187,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_1.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.7813,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.7632,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_14.jpeg",
+        "score": 0.7574,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_14.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_2.jpeg",
+        "score": 0.7396,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_2.jpeg"
+      }
+    ],
+    "seq": 39
+  },
+  {
+    "test_image": "test_m3_1.jpeg",
+    "test_rel_path": "test_images/test_m3_1.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M3_EXIT",
+    "best_score": 0.7959,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M3_EXIT",
+        "filename": "m3_exit_night_10.jpeg",
+        "score": 0.7959,
+        "rel_path": "localization_images/M3_EXIT/m3_exit_night_10.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M3_EXIT",
+        "filename": "m3_exit_night_7.jpeg",
+        "score": 0.7479,
+        "rel_path": "localization_images/M3_EXIT/m3_exit_night_7.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M3_EXIT",
+        "filename": "m3_exit_night_5.jpeg",
+        "score": 0.733,
+        "rel_path": "localization_images/M3_EXIT/m3_exit_night_5.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M3_EXIT",
+        "filename": "m3_exit_night_4.jpeg",
+        "score": 0.7017,
+        "rel_path": "localization_images/M3_EXIT/m3_exit_night_4.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M3_EXIT",
+        "filename": "m3_exit_night_9.jpeg",
+        "score": 0.6837,
+        "rel_path": "localization_images/M3_EXIT/m3_exit_night_9.jpeg"
+      }
+    ],
+    "seq": 38
+  },
+  {
+    "test_image": "test_m8_11.jpeg",
+    "test_rel_path": "test_images/test_m8_11.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.9085,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_3.jpeg",
+        "score": 0.9085,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_3.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_7.jpeg",
+        "score": 0.8357,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_7.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_9.jpeg",
+        "score": 0.8111,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_9.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_8.jpeg",
+        "score": 0.7963,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_8.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_23.jpeg",
+        "score": 0.7832,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_23.jpeg"
+      }
+    ],
+    "seq": 37
+  },
+  {
+    "test_image": "test_m8_8.jpeg",
+    "test_rel_path": "test_images/test_m8_8.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.9077,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_6.jpeg",
+        "score": 0.9077,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_6.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_16.jpeg",
+        "score": 0.8451,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_16.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_7.jpeg",
+        "score": 0.6679,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_7.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_6.jpeg",
+        "score": 0.6553,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M3_EXIT",
+        "filename": "m3_exit_night_8.jpeg",
+        "score": 0.6275,
+        "rel_path": "localization_images/M3_EXIT/m3_exit_night_8.jpeg"
+      }
+    ],
+    "seq": 36
+  },
+  {
+    "test_image": "test_m8_7.jpeg",
+    "test_rel_path": "test_images/test_m8_7.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.4091,
+    "status": "低置信度（無法識別）",
+    "badge_color": "#dc2626",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.4091,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.4026,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_1.jpeg",
+        "score": 0.3934,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_1.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_6.jpeg",
+        "score": 0.3408,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_10.jpeg",
+        "score": 0.3186,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_10.jpeg"
+      }
+    ],
+    "seq": 35
+  },
+  {
+    "test_image": "test_m8_6.jpeg",
+    "test_rel_path": "test_images/test_m8_6.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.5634,
+    "status": "模糊區間（進行二元驗證）",
+    "badge_color": "#d97706",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_2.jpeg",
+        "score": 0.5634,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_2.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_20.jpeg",
+        "score": 0.4626,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_20.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_1.jpeg",
+        "score": 0.4559,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_1.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M3_EXIT",
+        "filename": "m3_exit_night_9.jpeg",
+        "score": 0.4501,
+        "rel_path": "localization_images/M3_EXIT/m3_exit_night_9.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_13.jpeg",
+        "score": 0.4464,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_13.jpeg"
+      }
+    ],
+    "seq": 34
+  },
+  {
+    "test_image": "test_negative_3.jpeg",
+    "test_rel_path": "test_images/test_negative_3.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.4661,
+    "status": "低置信度（無法識別）",
+    "badge_color": "#dc2626",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_25.jpeg",
+        "score": 0.4661,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_25.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_7.jpeg",
+        "score": 0.4336,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_7.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_12.jpeg",
+        "score": 0.4329,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_12.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_6.jpeg",
+        "score": 0.4243,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_6.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_9.jpeg",
+        "score": 0.4224,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_9.jpeg"
+      }
+    ],
+    "seq": 33
+  },
+  {
+    "test_image": "test_negative_2.jpeg",
+    "test_rel_path": "test_images/test_negative_2.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.2565,
+    "status": "低置信度（無法識別）",
+    "badge_color": "#dc2626",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_9.jpeg",
+        "score": 0.2565,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_9.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_26.jpeg",
+        "score": 0.2461,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_26.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_2.jpeg",
+        "score": 0.2363,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_2.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_5.jpeg",
+        "score": 0.2348,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_5.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_7.jpeg",
+        "score": 0.2244,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_7.jpeg"
+      }
+    ],
+    "seq": 32
+  },
+  {
+    "test_image": "test_m8_5.jpeg",
+    "test_rel_path": "test_images/test_m8_5.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.7841,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_4.jpeg",
+        "score": 0.7841,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_4.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_19.jpeg",
+        "score": 0.7734,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_19.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_5.jpeg",
+        "score": 0.7683,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_5.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_15.jpeg",
+        "score": 0.7185,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_15.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_3.jpeg",
+        "score": 0.678,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_3.jpeg"
+      }
+    ],
+    "seq": 31
+  },
+  {
+    "test_image": "test_hsr_2.jpeg",
+    "test_rel_path": "test_images/test_hsr_2.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.6306,
+    "status": "模糊區間（進行二元驗證）",
+    "badge_color": "#d97706",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_25.jpeg",
+        "score": 0.6306,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_25.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_14.jpeg",
+        "score": 0.6239,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_14.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_28.jpeg",
+        "score": 0.6201,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_28.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_20.jpeg",
+        "score": 0.5898,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_20.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_15.jpeg",
+        "score": 0.5817,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_15.jpeg"
+      }
+    ],
+    "seq": 30
+  },
+  {
+    "test_image": "test_m8_4.jpeg",
+    "test_rel_path": "test_images/test_m8_4.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.8977,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_24.jpeg",
+        "score": 0.8977,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_24.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_20.jpeg",
+        "score": 0.8033,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_20.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_7.jpeg",
+        "score": 0.7913,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_7.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_10.jpeg",
+        "score": 0.7908,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_10.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_6.jpeg",
+        "score": 0.7861,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
+      }
+    ],
+    "seq": 29
+  },
+  {
+    "test_image": "test_m8_3.jpeg",
+    "test_rel_path": "test_images/test_m8_3.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.6466,
+    "status": "模糊區間（進行二元驗證）",
+    "badge_color": "#d97706",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_24.jpeg",
+        "score": 0.6466,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_24.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_20.jpeg",
+        "score": 0.6326,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_20.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_7.jpeg",
+        "score": 0.6142,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_7.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_8.jpeg",
+        "score": 0.5586,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_8.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_10.jpeg",
+        "score": 0.5584,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_10.jpeg"
+      }
+    ],
+    "seq": 28
+  },
+  {
+    "test_image": "test_m8_2.jpeg",
+    "test_rel_path": "test_images/test_m8_2.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.7098,
+    "status": "模糊區間（進行二元驗證）",
+    "badge_color": "#d97706",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.7098,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.6899,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_6.jpeg",
+        "score": 0.6695,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_6.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_16.jpeg",
+        "score": 0.661,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_16.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_1.jpeg",
+        "score": 0.6468,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_1.jpeg"
+      }
+    ],
+    "seq": 27
+  },
+  {
+    "test_image": "test_negative_1.jpeg",
+    "test_rel_path": "test_images/test_negative_1.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.1648,
+    "status": "低置信度（無法識別）",
+    "badge_color": "#dc2626",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_1.jpeg",
+        "score": 0.1648,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_1.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_12.jpeg",
+        "score": 0.1592,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_12.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_29.jpeg",
+        "score": 0.1585,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_29.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_9.jpeg",
+        "score": 0.1576,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_9.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_13.jpeg",
+        "score": 0.1334,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_13.jpeg"
+      }
+    ],
+    "seq": 26
+  },
+  {
+    "test_image": "test_hsr_1.jpeg",
+    "test_rel_path": "test_images/test_hsr_1.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.8865,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_28.jpeg",
+        "score": 0.8865,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_28.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_20.jpeg",
+        "score": 0.8132,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_20.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_11.jpeg",
+        "score": 0.7946,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_11.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_1.jpeg",
+        "score": 0.783,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_1.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_29.jpeg",
+        "score": 0.7827,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_29.jpeg"
+      }
+    ],
+    "seq": 25
+  },
+  {
+    "test_image": "test_m8_1.jpeg",
+    "test_rel_path": "test_images/test_m8_1.jpeg",
+    "note": "v3_補拍夜晚M8及新增M3",
+    "best_node": "M8_EXIT",
+    "best_score": 0.8036,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_6.jpeg",
+        "score": 0.8036,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_21.jpeg",
+        "score": 0.7676,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_21.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.7506,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.7234,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_night_1.jpeg",
+        "score": 0.7187,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_night_1.jpeg"
+      }
+    ],
+    "seq": 24
+  },
+  {
+    "test_image": "test_m8_10.jpeg",
+    "test_rel_path": "test_images/test_m8_10.jpeg",
+    "note": "v2_暗光DataAugmentation",
+    "best_node": "M8_EXIT",
+    "best_score": 0.7813,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.7813,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.7805,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.7676,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.7632,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_14.jpeg",
+        "score": 0.7574,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_14.jpeg"
+      }
+    ],
+    "seq": 23
+  },
+  {
+    "test_image": "test_m8_11.jpeg",
+    "test_rel_path": "test_images/test_m8_11.jpeg",
+    "note": "v2_暗光DataAugmentation",
+    "best_node": "M8_EXIT",
+    "best_score": 0.7862,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_23.jpeg",
+        "score": 0.7862,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_23.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_23.jpeg",
+        "score": 0.7832,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_23.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_2.jpeg",
+        "score": 0.7493,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_2.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_2.jpeg",
+        "score": 0.7409,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_2.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_19.jpeg",
+        "score": 0.7366,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_19.jpeg"
+      }
+    ],
+    "seq": 22
+  },
+  {
+    "test_image": "test_m8_8.jpeg",
+    "test_rel_path": "test_images/test_m8_8.jpeg",
+    "note": "v2_暗光DataAugmentation",
+    "best_node": "M8_EXIT",
+    "best_score": 0.8451,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_16.jpeg",
+        "score": 0.8451,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_16.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_16.jpeg",
+        "score": 0.8361,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_16.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_7.jpeg",
+        "score": 0.6679,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_7.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_7.jpeg",
+        "score": 0.6651,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_7.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_6.jpeg",
+        "score": 0.6553,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
+      }
+    ],
+    "seq": 21
+  },
+  {
+    "test_image": "test_m8_7.jpeg",
+    "test_rel_path": "test_images/test_m8_7.jpeg",
+    "note": "v2_暗光DataAugmentation",
+    "best_node": "M8_EXIT",
+    "best_score": 0.4091,
+    "status": "低置信度（無法識別）",
+    "badge_color": "#dc2626",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.4091,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.4026,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.3943,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.3861,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_6.jpeg",
+        "score": 0.3408,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
+      }
+    ],
+    "seq": 20
+  },
+  {
     "test_image": "test_m8_6.jpeg",
     "test_rel_path": "test_images/test_m8_6.jpeg",
     "note": "v2_暗光DataAugmentation",
@@ -11,37 +1092,366 @@
       {
         "rank": 1,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE20.jpeg",
+        "filename": "hsr_b1_gate_20.jpeg",
         "score": 0.4626,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE20.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_20.jpeg"
       },
       {
         "rank": 2,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE13.jpeg",
+        "filename": "hsr_b1_gate_13.jpeg",
         "score": 0.4464,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE13.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_13.jpeg"
       },
       {
         "rank": 3,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_22.jpeg",
+        "filename": "m8_exit_day_21.jpeg",
         "score": 0.4319,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_22.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_21.jpeg"
       },
       {
         "rank": 4,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE14.jpeg",
+        "filename": "hsr_b1_gate_14.jpeg",
         "score": 0.4316,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE14.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_14.jpeg"
       },
       {
         "rank": 5,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_18.jpeg",
+        "filename": "m8_exit_day_17.jpeg",
         "score": 0.4306,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_18.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_17.jpeg"
+      }
+    ],
+    "seq": 19
+  },
+  {
+    "test_image": "test_hsr_3.jpeg",
+    "test_rel_path": "test_images/test_hsr_3.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.8184,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_2.jpeg",
+        "score": 0.8184,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_2.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_26.jpeg",
+        "score": 0.7977,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_26.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_22.jpeg",
+        "score": 0.7639,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_22.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_24.jpeg",
+        "score": 0.745,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_24.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_19.jpeg",
+        "score": 0.7448,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_19.jpeg"
+      }
+    ],
+    "seq": 18
+  },
+  {
+    "test_image": "test_hsr_4.jpeg",
+    "test_rel_path": "test_images/test_hsr_4.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.7538,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_3.jpeg",
+        "score": 0.7538,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_3.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_6.jpeg",
+        "score": 0.7332,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_6.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_16.jpeg",
+        "score": 0.7229,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_16.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_15.jpeg",
+        "score": 0.7179,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_15.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_20.jpeg",
+        "score": 0.6977,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_20.jpeg"
+      }
+    ],
+    "seq": 17
+  },
+  {
+    "test_image": "test_hsr_5.jpeg",
+    "test_rel_path": "test_images/test_hsr_5.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
+    "best_node": "HSR_B1_GATE",
+    "best_score": 0.8184,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_2.jpeg",
+        "score": 0.8184,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_2.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_26.jpeg",
+        "score": 0.8134,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_26.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_19.jpeg",
+        "score": 0.808,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_19.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_3.jpeg",
+        "score": 0.8057,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_3.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_21.jpeg",
+        "score": 0.8013,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_21.jpeg"
+      }
+    ],
+    "seq": 16
+  },
+  {
+    "test_image": "test_m8_10.jpeg",
+    "test_rel_path": "test_images/test_m8_10.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
+    "best_node": "M8_EXIT",
+    "best_score": 0.7813,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.7813,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.7632,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_14.jpeg",
+        "score": 0.7574,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_14.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_27.jpeg",
+        "score": 0.7101,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_27.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_21.jpeg",
+        "score": 0.7045,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_21.jpeg"
+      }
+    ],
+    "seq": 15
+  },
+  {
+    "test_image": "test_m8_11.jpeg",
+    "test_rel_path": "test_images/test_m8_11.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
+    "best_node": "M8_EXIT",
+    "best_score": 0.7832,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_23.jpeg",
+        "score": 0.7832,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_23.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_2.jpeg",
+        "score": 0.7409,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_2.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_19.jpeg",
+        "score": 0.7366,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_19.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_9.jpeg",
+        "score": 0.7094,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_9.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_20.jpeg",
+        "score": 0.6835,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_20.jpeg"
+      }
+    ],
+    "seq": 14
+  },
+  {
+    "test_image": "test_m8_8.jpeg",
+    "test_rel_path": "test_images/test_m8_8.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
+    "best_node": "M8_EXIT",
+    "best_score": 0.8451,
+    "status": "高置信度（確認起點位置）",
+    "badge_color": "#16a34a",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_16.jpeg",
+        "score": 0.8451,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_16.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_7.jpeg",
+        "score": 0.6679,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_7.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_6.jpeg",
+        "score": 0.6553,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_12.jpeg",
+        "score": 0.6267,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_12.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_20.jpeg",
+        "score": 0.6237,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_20.jpeg"
+      }
+    ],
+    "seq": 13
+  },
+  {
+    "test_image": "test_m8_7.jpeg",
+    "test_rel_path": "test_images/test_m8_7.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
+    "best_node": "M8_EXIT",
+    "best_score": 0.4091,
+    "status": "低置信度（無法識別）",
+    "badge_color": "#dc2626",
+    "top5": [
+      {
+        "rank": 1,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_22.jpeg",
+        "score": 0.4091,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
+      },
+      {
+        "rank": 2,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_13.jpeg",
+        "score": 0.4026,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
+      },
+      {
+        "rank": 3,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_6.jpeg",
+        "score": 0.3408,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
+      },
+      {
+        "rank": 4,
+        "node_id": "HSR_B1_GATE",
+        "filename": "hsr_b1_gate_10.jpeg",
+        "score": 0.3186,
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_10.jpeg"
+      },
+      {
+        "rank": 5,
+        "node_id": "M8_EXIT",
+        "filename": "m8_exit_day_21.jpeg",
+        "score": 0.305,
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_21.jpeg"
       }
     ],
     "seq": 12
@@ -49,7 +1459,7 @@
   {
     "test_image": "test_m8_6.jpeg",
     "test_rel_path": "test_images/test_m8_6.jpeg",
-    "note": "v1_原始DINOv2",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "HSR_B1_GATE",
     "best_score": 0.4626,
     "status": "低置信度（無法識別）",
@@ -58,37 +1468,37 @@
       {
         "rank": 1,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE20.jpeg",
+        "filename": "hsr_b1_gate_20.jpeg",
         "score": 0.4626,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE20.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_20.jpeg"
       },
       {
         "rank": 2,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE13.jpeg",
+        "filename": "hsr_b1_gate_13.jpeg",
         "score": 0.4464,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE13.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_13.jpeg"
       },
       {
         "rank": 3,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE14.jpeg",
+        "filename": "hsr_b1_gate_14.jpeg",
         "score": 0.4316,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE14.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_14.jpeg"
       },
       {
         "rank": 4,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_18.jpeg",
+        "filename": "m8_exit_day_17.jpeg",
         "score": 0.4306,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_18.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_17.jpeg"
       },
       {
         "rank": 5,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE28.jpeg",
+        "filename": "hsr_b1_gate_28.jpeg",
         "score": 0.4249,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE28.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_28.jpeg"
       }
     ],
     "seq": 11
@@ -96,7 +1506,7 @@
   {
     "test_image": "test_negative_3.jpeg",
     "test_rel_path": "test_images/test_negative_3.jpeg",
-    "note": "v1_原始DINOv2",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "HSR_B1_GATE",
     "best_score": 0.4661,
     "status": "低置信度（無法識別）",
@@ -105,37 +1515,37 @@
       {
         "rank": 1,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE25.jpeg",
+        "filename": "hsr_b1_gate_25.jpeg",
         "score": 0.4661,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE25.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_25.jpeg"
       },
       {
         "rank": 2,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE7.jpeg",
+        "filename": "hsr_b1_gate_7.jpeg",
         "score": 0.4336,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE7.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_7.jpeg"
       },
       {
         "rank": 3,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE12.jpeg",
+        "filename": "hsr_b1_gate_12.jpeg",
         "score": 0.4329,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE12.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_12.jpeg"
       },
       {
         "rank": 4,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE6.jpeg",
+        "filename": "hsr_b1_gate_6.jpeg",
         "score": 0.4243,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE6.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_6.jpeg"
       },
       {
         "rank": 5,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE23.jpeg",
+        "filename": "hsr_b1_gate_23.jpeg",
         "score": 0.4167,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE23.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_23.jpeg"
       }
     ],
     "seq": 10
@@ -143,7 +1553,7 @@
   {
     "test_image": "test_negative_2.jpeg",
     "test_rel_path": "test_images/test_negative_2.jpeg",
-    "note": "v1_原始DINOv2",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "M8_EXIT",
     "best_score": 0.2461,
     "status": "低置信度（無法識別）",
@@ -152,37 +1562,37 @@
       {
         "rank": 1,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_27.jpeg",
+        "filename": "m8_exit_day_26.jpeg",
         "score": 0.2461,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_27.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_26.jpeg"
       },
       {
         "rank": 2,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_3.jpeg",
+        "filename": "m8_exit_day_2.jpeg",
         "score": 0.2363,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_3.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_2.jpeg"
       },
       {
         "rank": 3,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_6.jpeg",
+        "filename": "m8_exit_day_5.jpeg",
         "score": 0.2348,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_6.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_5.jpeg"
       },
       {
         "rank": 4,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_16.jpeg",
+        "filename": "m8_exit_day_15.jpeg",
         "score": 0.194,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_16.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_15.jpeg"
       },
       {
         "rank": 5,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_20.jpeg",
+        "filename": "m8_exit_day_19.jpeg",
         "score": 0.1927,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_20.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_19.jpeg"
       }
     ],
     "seq": 9
@@ -190,7 +1600,7 @@
   {
     "test_image": "test_m8_5.jpeg",
     "test_rel_path": "test_images/test_m8_5.jpeg",
-    "note": "v1_原始DINOv2",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "M8_EXIT",
     "best_score": 0.7841,
     "status": "高置信度（確認起點位置）",
@@ -199,37 +1609,37 @@
       {
         "rank": 1,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_5.jpeg",
+        "filename": "m8_exit_day_4.jpeg",
         "score": 0.7841,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_5.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_4.jpeg"
       },
       {
         "rank": 2,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_20.jpeg",
+        "filename": "m8_exit_day_19.jpeg",
         "score": 0.7734,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_20.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_19.jpeg"
       },
       {
         "rank": 3,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_6.jpeg",
+        "filename": "m8_exit_day_5.jpeg",
         "score": 0.7683,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_6.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_5.jpeg"
       },
       {
         "rank": 4,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_16.jpeg",
+        "filename": "m8_exit_day_15.jpeg",
         "score": 0.7185,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_16.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_15.jpeg"
       },
       {
         "rank": 5,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_1.jpeg",
+        "filename": "m8_exit_day_28.jpeg",
         "score": 0.6479,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_1.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_28.jpeg"
       }
     ],
     "seq": 8
@@ -237,7 +1647,7 @@
   {
     "test_image": "test_hsr_2.jpeg",
     "test_rel_path": "test_images/test_hsr_2.jpeg",
-    "note": "v1_原始DINOv2",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "HSR_B1_GATE",
     "best_score": 0.6306,
     "status": "模糊區間（進行二元驗證）",
@@ -246,37 +1656,37 @@
       {
         "rank": 1,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE25.jpeg",
+        "filename": "hsr_b1_gate_25.jpeg",
         "score": 0.6306,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE25.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_25.jpeg"
       },
       {
         "rank": 2,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE14.jpeg",
+        "filename": "hsr_b1_gate_14.jpeg",
         "score": 0.6239,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE14.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_14.jpeg"
       },
       {
         "rank": 3,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE28.jpeg",
+        "filename": "hsr_b1_gate_28.jpeg",
         "score": 0.6201,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE28.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_28.jpeg"
       },
       {
         "rank": 4,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE20.jpeg",
+        "filename": "hsr_b1_gate_20.jpeg",
         "score": 0.5898,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE20.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_20.jpeg"
       },
       {
         "rank": 5,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE15.jpeg",
+        "filename": "hsr_b1_gate_15.jpeg",
         "score": 0.5817,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE15.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_15.jpeg"
       }
     ],
     "seq": 7
@@ -284,7 +1694,7 @@
   {
     "test_image": "test_m8_4.jpeg",
     "test_rel_path": "test_images/test_m8_4.jpeg",
-    "note": "v1_原始DINOv2",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "M8_EXIT",
     "best_score": 0.8977,
     "status": "高置信度（確認起點位置）",
@@ -293,37 +1703,37 @@
       {
         "rank": 1,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_25.jpeg",
+        "filename": "m8_exit_day_24.jpeg",
         "score": 0.8977,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_25.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_24.jpeg"
       },
       {
         "rank": 2,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_21.jpeg",
+        "filename": "m8_exit_day_20.jpeg",
         "score": 0.8033,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_21.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_20.jpeg"
       },
       {
         "rank": 3,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_8.jpeg",
+        "filename": "m8_exit_day_7.jpeg",
         "score": 0.7913,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_8.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_7.jpeg"
       },
       {
         "rank": 4,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_11.jpeg",
+        "filename": "m8_exit_day_10.jpeg",
         "score": 0.7908,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_11.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_10.jpeg"
       },
       {
         "rank": 5,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_7.jpeg",
+        "filename": "m8_exit_day_6.jpeg",
         "score": 0.7861,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_7.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
       }
     ],
     "seq": 6
@@ -331,7 +1741,7 @@
   {
     "test_image": "test_m8_3.jpeg",
     "test_rel_path": "test_images/test_m8_3.jpeg",
-    "note": "v1_原始DINOv2",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "M8_EXIT",
     "best_score": 0.6466,
     "status": "模糊區間（進行二元驗證）",
@@ -340,37 +1750,37 @@
       {
         "rank": 1,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_25.jpeg",
+        "filename": "m8_exit_day_24.jpeg",
         "score": 0.6466,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_25.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_24.jpeg"
       },
       {
         "rank": 2,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_21.jpeg",
+        "filename": "m8_exit_day_20.jpeg",
         "score": 0.6326,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_21.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_20.jpeg"
       },
       {
         "rank": 3,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_8.jpeg",
+        "filename": "m8_exit_day_7.jpeg",
         "score": 0.6142,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_8.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_7.jpeg"
       },
       {
         "rank": 4,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_11.jpeg",
+        "filename": "m8_exit_day_10.jpeg",
         "score": 0.5584,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_11.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_10.jpeg"
       },
       {
         "rank": 5,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_10.jpeg",
+        "filename": "m8_exit_day_9.jpeg",
         "score": 0.5405,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_10.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_9.jpeg"
       }
     ],
     "seq": 5
@@ -378,7 +1788,7 @@
   {
     "test_image": "test_m8_2.jpeg",
     "test_rel_path": "test_images/test_m8_2.jpeg",
-    "note": "v1_原始DINOv2",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "M8_EXIT",
     "best_score": 0.7098,
     "status": "模糊區間（進行二元驗證）",
@@ -387,45 +1797,45 @@
       {
         "rank": 1,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_23.jpeg",
+        "filename": "m8_exit_day_22.jpeg",
         "score": 0.7098,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_23.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
       },
       {
         "rank": 2,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_14.jpeg",
+        "filename": "m8_exit_day_13.jpeg",
         "score": 0.6899,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_14.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
       },
       {
         "rank": 3,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE6.jpeg",
+        "filename": "hsr_b1_gate_6.jpeg",
         "score": 0.6695,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE6.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_6.jpeg"
       },
       {
         "rank": 4,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE16.jpeg",
+        "filename": "hsr_b1_gate_16.jpeg",
         "score": 0.661,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE16.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_16.jpeg"
       },
       {
         "rank": 5,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_7.jpeg",
+        "filename": "m8_exit_day_6.jpeg",
         "score": 0.6327,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_7.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
       }
     ],
     "seq": 4
   },
   {
-    "test_image": "test_negative.jpeg",
-    "test_rel_path": "test_images/test_negative.jpeg",
-    "note": "v1_原始DINOv2",
+    "test_image": "test_negative_1.jpeg",
+    "test_rel_path": "test_images/test_negative_1.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "HSR_B1_GATE",
     "best_score": 0.1648,
     "status": "低置信度（無法識別）",
@@ -434,45 +1844,45 @@
       {
         "rank": 1,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE1.jpeg",
+        "filename": "hsr_b1_gate_1.jpeg",
         "score": 0.1648,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE1.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_1.jpeg"
       },
       {
         "rank": 2,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE12.jpeg",
+        "filename": "hsr_b1_gate_12.jpeg",
         "score": 0.1592,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE12.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_12.jpeg"
       },
       {
         "rank": 3,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE29.jpeg",
+        "filename": "hsr_b1_gate_29.jpeg",
         "score": 0.1585,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE29.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_29.jpeg"
       },
       {
         "rank": 4,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE9.jpeg",
+        "filename": "hsr_b1_gate_9.jpeg",
         "score": 0.1576,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE9.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_9.jpeg"
       },
       {
         "rank": 5,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE13.jpeg",
+        "filename": "hsr_b1_gate_13.jpeg",
         "score": 0.1334,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE13.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_13.jpeg"
       }
     ],
     "seq": 3
   },
   {
-    "test_image": "test_hsr.jpeg",
-    "test_rel_path": "test_images/test_hsr.jpeg",
-    "note": "v1_原始DINOv2",
+    "test_image": "test_hsr_1.jpeg",
+    "test_rel_path": "test_images/test_hsr_1.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "HSR_B1_GATE",
     "best_score": 0.8865,
     "status": "高置信度（確認起點位置）",
@@ -481,45 +1891,45 @@
       {
         "rank": 1,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE28.jpeg",
+        "filename": "hsr_b1_gate_28.jpeg",
         "score": 0.8865,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE28.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_28.jpeg"
       },
       {
         "rank": 2,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE20.jpeg",
+        "filename": "hsr_b1_gate_20.jpeg",
         "score": 0.8132,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE20.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_20.jpeg"
       },
       {
         "rank": 3,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE11.jpeg",
+        "filename": "hsr_b1_gate_11.jpeg",
         "score": 0.7946,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE11.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_11.jpeg"
       },
       {
         "rank": 4,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE1.jpeg",
+        "filename": "hsr_b1_gate_1.jpeg",
         "score": 0.783,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE1.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_1.jpeg"
       },
       {
         "rank": 5,
         "node_id": "HSR_B1_GATE",
-        "filename": "HSR_B1_GATE29.jpeg",
+        "filename": "hsr_b1_gate_29.jpeg",
         "score": 0.7827,
-        "rel_path": "localization_images/HSR_B1_GATE/HSR_B1_GATE29.jpeg"
+        "rel_path": "localization_images/HSR_B1_GATE/hsr_b1_gate_29.jpeg"
       }
     ],
     "seq": 2
   },
   {
-    "test_image": "test_m8.jpeg",
-    "test_rel_path": "test_images/test_m8.jpeg",
-    "note": "v1_原始DINOv2",
+    "test_image": "test_m8_1.jpeg",
+    "test_rel_path": "test_images/test_m8_1.jpeg",
+    "note": "v1_原始DINOv2(只有M8白天及高鐵B1入口參考圖)",
     "best_node": "M8_EXIT",
     "best_score": 0.8036,
     "status": "高置信度（確認起點位置）",
@@ -528,37 +1938,37 @@
       {
         "rank": 1,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_7.jpeg",
+        "filename": "m8_exit_day_6.jpeg",
         "score": 0.8036,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_7.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_6.jpeg"
       },
       {
         "rank": 2,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_22.jpeg",
+        "filename": "m8_exit_day_21.jpeg",
         "score": 0.7676,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_22.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_21.jpeg"
       },
       {
         "rank": 3,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_23.jpeg",
+        "filename": "m8_exit_day_22.jpeg",
         "score": 0.7506,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_23.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_22.jpeg"
       },
       {
         "rank": 4,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_14.jpeg",
+        "filename": "m8_exit_day_13.jpeg",
         "score": 0.7234,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_14.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_13.jpeg"
       },
       {
         "rank": 5,
         "node_id": "M8_EXIT",
-        "filename": "M8_EXIT_11.jpeg",
+        "filename": "m8_exit_day_10.jpeg",
         "score": 0.7173,
-        "rel_path": "localization_images/M8_EXIT/M8_EXIT_11.jpeg"
+        "rel_path": "localization_images/M8_EXIT/m8_exit_day_10.jpeg"
       }
     ],
     "seq": 1

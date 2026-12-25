@@ -4,20 +4,19 @@ import numpy as np
 import torch
 from PIL import Image
 from transformers import AutoImageProcessor, AutoModel
+import re
 
 # ================= 設定區 =================
 TEST_DIR = "baseline_route/test_images"
 VEC_PATH = "baseline_route/features.npy"
 META_PATH = "baseline_route/metadata.json"
 HTML_REPORT_PATH = "baseline_route/test_report.html"
-JSON_HISTORY_PATH = "baseline_route/test_history.json"  # 存放所有歷史測試紀錄
+JSON_HISTORY_PATH = "baseline_route/test_history.json"
 
 HIGH_TH = 0.75   # 高置信度門檻
-MID_TH = 0.55    # 模糊區間門檻（低於此值視為低置信度）
+MID_TH = 0.55    # 模糊區間門檻
 
-# 這次執行的版本備註（可自由修改，方便對比優化前後！）
-# 只有更改這裡，或是加入新照片時，才會追加新紀錄
-RUN_NOTE = "v1_原始DINOv2"
+RUN_NOTE = "v3_補拍夜晚M8及新增M3"
 # ==========================================
 
 # 1. 載入特徵庫
@@ -39,7 +38,7 @@ if os.path.exists(JSON_HISTORY_PATH):
     with open(JSON_HISTORY_PATH, "r", encoding="utf-8") as f:
         history = json.load(f)
 
-# 4. 掃描 test_images 資料夾內的所有照片（依放進資料夾的先後順序排列）
+# 4. 掃描 test_images 資料夾內的所有照片
 image_files = sorted(
     [f for f in os.listdir(TEST_DIR) if f.lower().endswith((".jpg", ".jpeg", ".png"))],
     key=lambda f: os.path.getmtime(os.path.join(TEST_DIR, f))
@@ -56,14 +55,12 @@ for filename in image_files:
     img_path = os.path.join(TEST_DIR, filename)
     image = Image.open(img_path).convert("RGB")
 
-    # 轉成 768 維一維向量並 L2 正規化
     inputs = processor(images=image, return_tensors="pt").to(device)
     with torch.no_grad():
         outputs = model(**inputs)
         query_vec = outputs.last_hidden_state[:, 0, :].squeeze(0).cpu().numpy()
     query_vec = query_vec / np.linalg.norm(query_vec)
 
-    # 計算 Cosine Similarity
     scores = features @ query_vec
     top5_idx = np.argsort(scores)[::-1][:5]
 
@@ -81,7 +78,6 @@ for filename in image_files:
     best_node = top5_list[0]["node_id"]
     best_score = top5_list[0]["score"]
 
-    # 判斷狀態
     if best_score >= HIGH_TH:
         status = "高置信度（確認起點位置）"
         badge_color = "#16a34a"
@@ -105,35 +101,80 @@ for filename in image_files:
     new_records.append(record)
     print(f"  - {filename} -> {best_node} ({best_score:.4f}) [{status}]")
 
-# 5. 追加新紀錄（防重複：同一張圖 + 同一個 RUN_NOTE 不重複追加）
-existing_keys = {(r["test_image"], r.get("note", "")) for r in history}
+# 5. 追加新紀錄（防重複：同一張圖 + 同一個預測地點 + 同一個分數 不重複追加）
+existing_keys = {
+    (r["test_image"], r.get("note", ""), r["best_node"], r["best_score"])
+    for r in history
+}
 next_seq = max((r.get("seq", 0) for r in history), default=0) + 1
 
 added_count = 0
 for record in new_records:
-    key = (record["test_image"], record["note"])
+    key = (record["test_image"], record["note"], record["best_node"], record["best_score"])
     if key not in existing_keys:
         record["seq"] = next_seq
         history.append(record)
         next_seq += 1
         added_count += 1
 
-# 依照編號倒序排列（最新編號在最上面）
 history.sort(key=lambda x: x.get("seq", 0), reverse=True)
 
 with open(JSON_HISTORY_PATH, "w", encoding="utf-8") as f:
     json.dump(history, f, ensure_ascii=False, indent=2)
 
-# 6. 統計所有歷史紀錄的數據
+# 6. 統計數據與下拉選單選項
 count_high = sum(1 for r in history if r["best_score"] >= HIGH_TH)
 count_mid = sum(1 for r in history if MID_TH <= r["best_score"] < HIGH_TH)
 count_low = sum(1 for r in history if r["best_score"] < MID_TH)
+def natural_key(s):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
 
-# 7. 生成 HTML 報告（不含時間，改以測試順序 #編號 顯示，並含自動儲存備註欄位）
+# 統計每張照片各有幾筆紀錄（方便挑出有多版本可對比的圖）
+img_counts = {}
+for r in history:
+    name = r["test_image"]
+    img_counts[name] = img_counts.get(name, 0) + 1
+
+img_options_html = '<option value="ALL">全部照片</option>'
+for name in sorted(img_counts.keys(), key=natural_key):
+    img_options_html += f'<option value="{name}">{name}（{img_counts[name]} 筆）</option>'
+
+notes_set = sorted({r.get("note", "") for r in history if r.get("note", "")}, key=natural_key)
+note_options_html = '<option value="ALL">全部版本</option>'
+for n in notes_set:
+    note_options_html += f'<option value="{n}">{n}</option>'
+nodes_set = sorted({r.get("best_node", "") for r in history if r.get("best_node", "")}, key=natural_key)
+node_options_html = '<option value="ALL">全部地點</option>'
+for nd in nodes_set:
+    node_options_html += f'<option value="{nd}">{nd}</option>'
+nodes_set = sorted({r.get("best_node", "") for r in history if r.get("best_node", "")}, key=natural_key)
+node_options_html = '<option value="ALL">全部地點</option>'
+for nd in nodes_set:
+    node_options_html += f'<option value="{nd}">{nd}</option>'
+node_options_html += '<option value="UNRELATED">無關照片（測試負樣本）</option>'
+
+# 7. 生成 HTML 報告
 cards_html = ""
 for r in history:
     seq_num = r.get("seq", 0)
+    note_val = r.get("note", "")
     memo_key = f"vpr_memo_{seq_num}_{r['test_image']}"
+
+    # 只要檔名含 negative 就歸類為無關照片（測試負樣本）
+    img_name = r["test_image"].lower()
+    if "negative" in img_name:
+        filter_node = "UNRELATED"
+    else:
+        filter_node = r["best_node"]
+
+    # 判斷置信度區間（給上方統計卡片點擊篩選用）
+    if r["best_score"] >= HIGH_TH:
+        level_val = "HIGH"
+    elif r["best_score"] >= MID_TH:
+        level_val = "MID"
+    else:
+        level_val = "LOW"
+
     top5_html = ""
     for t in r["top5"]:
         top5_html += f"""
@@ -146,9 +187,9 @@ for r in history:
             </div>
         </div>
         """
-    note_html = f'<span class="note">{r.get("note", "")}</span>' if r.get("note") else ""
+    note_html = f'<span class="note">{note_val}</span>' if note_val else ""
     cards_html += f"""
-    <div class="record-card">
+    <div class="record-card" data-image="{r['test_image']}" data-note="{note_val}" data-node="{filter_node}" data-level="{level_val}">
         <div class="record-header">
             <span class="title">{r['test_image']}</span>
             <span class="badge" style="background:{r['badge_color']}">{r['status']}</span>
@@ -187,11 +228,50 @@ html_content = f"""<!DOCTYPE html>
   .header {{ display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; }}
   h1 {{ margin: 0; font-size: 24px; }}
   .thresholds {{ color: #666; font-size: 13px; }}
-  .summary {{ display: flex; gap: 12px; margin: 16px 0 24px; flex-wrap: wrap; align-items: center; }}
-  .stat {{ background: #fff; padding: 12px 18px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); font-size: 14px; }}
+  .summary {{ display: flex; gap: 12px; margin: 16px 0 14px; flex-wrap: wrap; align-items: center; }}
+  .stat {{ background: #fff; padding: 12px 18px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); font-size: 14px; cursor: pointer; border: 2px solid transparent; transition: all 0.15s; user-select: none; }}
   .stat strong {{ font-size: 20px; margin-left: 6px; }}
+  .stat:hover {{ transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.1); }}
+  .stat.active {{ border-color: #2563eb; background: #eff6ff; }}
   .export-btn {{ margin-left: auto; background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; }}
   .export-btn:hover {{ background: #1d4ed8; }}
+
+  /* 篩選列樣式 */
+  .filter-bar {{
+    background: #fff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    font-size: 13px;
+  }}
+  .filter-group {{ display: flex; align-items: center; gap: 8px; }}
+  .filter-group label {{ font-weight: 600; color: #475569; }}
+  .filter-group select {{
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    background: #f8fafc;
+    color: #0f172a;
+    cursor: pointer;
+  }}
+  .reset-btn {{
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 12px;
+    cursor: pointer;
+  }}
+  .reset-btn:hover {{ background: #e2e8f0; }}
+  .filter-count {{ margin-left: auto; color: #64748b; font-weight: 500; }}
+
   .record-card {{ background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }}
   .record-header {{ display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; }}
   .title {{ font-size: 17px; font-weight: bold; }}
@@ -218,17 +298,93 @@ html_content = f"""<!DOCTYPE html>
   <div class="header">
     <h1>台北車站定位測試報告（歷史紀錄）</h1>
     <div class="thresholds">門檻：高 ≥ {HIGH_TH} / 模糊 ≥ {MID_TH}</div>
+ </div>
+    <div style="background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 8px; padding: 16px 20px; margin: 16px 0 24px 0; line-height: 1.6;">
+  <h3 style="margin: 0 0 10px 0; color: #1e293b;">版本迭代摘要</h3>
+  <ul style="margin: 0 0 10px 0; padding-left: 20px; color: #334155;">
+    <li><strong>v1（基準線：僅白天參考圖）</strong>：DINOv2 對「同視角・純光影變化」具備良好強健性（實拍同視角夜景照可達高置信度），但面對「視角偏移＋夜間高反差」的複合干擾（如網路異視角夜景圖）仍會無法辨識。</li>
+    <li><strong>v2（全域暗光 Data Augmentation）</strong>：單純調暗亮度並不會增加新的視角特徵，無法突破異視角夜景圖的分數瓶頸；且會讓資料庫產生重複向量，造成 Top-5 排名污染。</li>
+    <li><strong>v3（移除增強＋實拍補齊多視角夜景照）</strong>：透過補充真實夜間光影與多視角參考圖，填補異視角盲區並消除重複佔位問題。</li>
+  </ul>
+  <p style="margin: 0; color: #1e293b;"><strong>結論：</strong>定位失效的關鍵不只是「變暗」，而是<strong>「視角偏移＋真實夜景反差」</strong>，因此多視角實拍補圖（v3）比單純亮度增強（v2）更有效。</p>
+
   </div>
   <div class="summary">
-    <div class="stat">累計測試筆數<strong>{len(history)}</strong></div>
-    <div class="stat" style="color:#16a34a;">高置信度<strong>{count_high}</strong></div>
-    <div class="stat" style="color:#d97706;">模糊區間<strong>{count_mid}</strong></div>
-    <div class="stat" style="color:#dc2626;">低置信度<strong>{count_low}</strong></div>
+    <div class="stat active" data-level="ALL" onclick="setLevelFilter('ALL')">累計測試筆數<strong>{len(history)}</strong></div>
+    <div class="stat" data-level="HIGH" style="color:#16a34a;" onclick="setLevelFilter('HIGH')">高置信度<strong>{count_high}</strong></div>
+    <div class="stat" data-level="MID" style="color:#d97706;" onclick="setLevelFilter('MID')">模糊區間<strong>{count_mid}</strong></div>
+    <div class="stat" data-level="LOW" style="color:#dc2626;" onclick="setLevelFilter('LOW')">低置信度<strong>{count_low}</strong></div>
     <button class="export-btn" onclick="exportMemos()">匯出所有備註 (.json)</button>
   </div>
-  {cards_html}
+
+  <!-- 新增：照片與版本篩選列 -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label for="imageFilter">篩選照片：</label>
+      <select id="imageFilter" onchange="applyFilters()">
+        {img_options_html}
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="noteFilter">篩選版本：</label>
+      <select id="noteFilter" onchange="applyFilters()">
+        {note_options_html}
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="nodeFilter">篩選地點：</label>
+      <select id="nodeFilter" onchange="applyFilters()">
+        {node_options_html}
+      </select>
+    </div>
+    <button class="reset-btn" onclick="resetFilters()">清除篩選</button>
+    <span class="filter-count" id="filterCount">目前顯示 {len(history)} 筆</span>
+  </div>
+
+  <div id="cardsContainer">
+    {cards_html}
+  </div>
 
 <script>
+  let currentLevel = 'ALL';
+
+  function setLevelFilter(level) {{
+    currentLevel = level;
+    document.querySelectorAll('.summary .stat').forEach(el => {{
+      el.classList.toggle('active', el.dataset.level === level);
+    }});
+    applyFilters();
+  }}
+
+  function applyFilters() {{
+    const imgVal = document.getElementById('imageFilter').value;
+    const noteVal = document.getElementById('noteFilter').value;
+    const nodeVal = document.getElementById('nodeFilter').value;
+    const cards = document.querySelectorAll('.record-card');
+    let visible = 0;
+
+    cards.forEach(card => {{
+      const matchImg = (imgVal === 'ALL') || (card.dataset.image === imgVal);
+      const matchNote = (noteVal === 'ALL') || (card.dataset.note === noteVal);
+      const matchNode = (nodeVal === 'ALL') || (card.dataset.node === nodeVal);
+      const matchLevel = (currentLevel === 'ALL') || (card.dataset.level === currentLevel);
+      if (matchImg && matchNote && matchNode && matchLevel) {{
+        card.style.display = '';
+        visible++;
+      }} else {{
+        card.style.display = 'none';
+      }}
+    }});
+
+    document.getElementById('filterCount').textContent = `目前顯示 ${{visible}} 筆`;
+  }}
+
+  function resetFilters() {{
+    document.getElementById('imageFilter').value = 'ALL';
+    document.getElementById('noteFilter').value = 'ALL';
+    document.getElementById('nodeFilter').value = 'ALL';
+    setLevelFilter('ALL');
+  }}
   document.querySelectorAll('.memo-input').forEach(textarea => {{
     const key = textarea.dataset.key;
     const saved = localStorage.getItem(key);
@@ -270,4 +426,4 @@ with open(HTML_REPORT_PATH, "w", encoding="utf-8") as f:
     f.write(html_content)
 
 print(f"\n完成！這次新增 {added_count} 筆紀錄（累計 {len(history)} 筆）")
-print(f"HTML 報告已更新（最新編號在最上面）：{HTML_REPORT_PATH}")
+print(f"HTML 報告已更新：{HTML_REPORT_PATH}")
