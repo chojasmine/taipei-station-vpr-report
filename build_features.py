@@ -11,7 +11,7 @@ OUTPUT_VEC = "baseline_route/features.npy"       # 存放所有一維向量
 OUTPUT_META = "baseline_route/metadata.json"     # 存放對應的標籤與檔名
 
 # 只有這些「會見光、受日夜影響」的節點要做暗光模擬
-NIGHT_AUG_NODES = {"M8_EXIT"}
+NIGHT_AUG_NODES = set()
 
 def simulate_night(image: Image.Image) -> Image.Image:
     # 降低亮度（模擬夜晚低光）
