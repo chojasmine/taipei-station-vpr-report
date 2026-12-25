@@ -3,51 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台北車站室內導航 MVP（雙層拓撲地圖）</title>
+  <title>台北車站室內導航系統（剖面拓撲圖）</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --mrt-blue: #0070bd;
-      --hsr-orange: #ea580c;
-      --highlight: #ef4444;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
       --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --route-active: #0284c7;
+      --route-glow: rgba(2, 132, 199, 0.35);
+      --mrt-blue: #005792;
+      --hsr-accent: #c2410c;
+      --start-green: #059669;
+      --full-red: #b91c1c;
     }
     * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--navy);
       margin: 0;
-      padding: 20px;
+      padding: 24px;
     }
-    .container { max-width: 980px; margin: 0 auto; }
+    .container { max-width: 1080px; margin: 0 auto; }
     header { margin-bottom: 16px; }
-    h1 { font-size: 22px; margin: 0 0 4px; }
-    .subtitle { font-size: 13px; color: var(--muted); }
+    h1 { font-size: 21px; font-weight: 700; margin: 0; letter-spacing: -0.01em; color: var(--navy); }
 
     /* 控制列 */
     .panel {
       background: var(--card);
-      border-radius: 14px;
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       align-items: flex-end;
     }
     .field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 150px; }
-    label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.03em; }
     select {
       padding: 9px 10px;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--line);
       font-size: 14px;
+      color: var(--navy);
       background: #fff;
     }
     .waypoints-box {
@@ -56,10 +62,10 @@
       gap: 6px;
       padding: 8px 12px;
       background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
     }
-    .waypoints-title { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .waypoints-title { font-size: 11px; font-weight: 700; color: var(--muted); }
     .checkbox-group { display: flex; gap: 14px; align-items: center; }
     .checkbox-item {
       display: flex;
@@ -67,72 +73,67 @@
       gap: 5px;
       font-size: 13px;
       font-weight: 600;
+      color: var(--slate);
       cursor: pointer;
     }
-    .checkbox-item input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    .checkbox-item input { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
 
     .btn {
       padding: 9px 16px;
       border-radius: 8px;
-      border: none;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.1s, background 0.15s;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-secondary { background: #e2e8f0; color: #334155; }
-    .btn-secondary:hover { background: #cbd5e1; }
-
-    /* 樓層標籤 */
-    .floor-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .tab {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
+      border: 1px solid transparent;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s;
     }
-    .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #0c3d69; }
+    .btn-secondary { background: #f8fafc; color: var(--slate); border-color: var(--line); }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-success { background: #059669; color: #fff; }
+    .btn-success:hover { background: #047857; }
+    .btn-danger { background: #fff; color: var(--full-red); border-color: #fca5a5; }
+    .btn-danger:hover { background: #fef2f2; }
 
-    /* 地圖卡片 */
-    .floor-card {
+    /* 整合剖面地圖卡片 */
+    .map-card {
       background: var(--card);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
-    .floor-header {
+    .map-header {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 14px;
       margin-bottom: 10px;
-      font-weight: 700;
-      font-size: 14px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    .badge-1f { background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; font-size: 12px; }
-    .badge-b1 { background: #ffedd5; color: #c2410c; padding: 2px 8px; border-radius: 6px; font-size: 12px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-line { display: inline-block; width: 22px; height: 3.5px; border-radius: 2px; }
 
     svg {
       width: 100%;
       height: auto;
       display: block;
-      background: #f8fafc;
-      border: 1px solid var(--border);
       border-radius: 10px;
+      border: 1px solid var(--line-soft);
     }
 
-    /* 可點擊的邊線 */
-    .edge-hit {
-      stroke: transparent;
-      stroke-width: 18;
+    /* 邊線 */
+    .edge-hit { stroke: transparent; stroke-width: 22; fill: none; cursor: pointer; }
+    .esc-shaft {
+      stroke: #e2e8f0;
+      stroke-width: 12;
       fill: none;
-      cursor: pointer;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      transition: opacity 0.2s, stroke 0.2s;
     }
     .edge {
       stroke: #cbd5e1;
@@ -141,37 +142,84 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       pointer-events: none;
-      transition: stroke 0.2s, stroke-width 0.2s;
+      transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s;
     }
-    .edge.dashed { stroke-dasharray: 8, 6; }
+    .edge.esc-core { stroke: var(--primary); stroke-width: 3; stroke-dasharray: 5, 5; }
     .edge.active {
-      stroke: var(--highlight);
+      stroke: var(--route-active);
       stroke-width: 5.5;
       stroke-dasharray: none;
-      filter: drop-shadow(0 0 3px rgba(239, 68, 68, 0.45));
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px var(--route-glow));
     }
-    .edge-label { font-size: 11px; fill: #64748b; pointer-events: none; }
+    .edge.dimmed, .esc-shaft.dimmed { stroke: #e2e8f0; opacity: 0.45; }
+    .edge-label {
+      font-size: 10.5px;
+      fill: var(--slate);
+      font-weight: 600;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .edge-label.dimmed { opacity: 0.22; }
 
-    /* 節點樣式 */
-    .node { cursor: pointer; transition: transform 0.15s; }
-    .node:hover { opacity: 0.92; }
-    .node-halo {
-      fill: none;
-      stroke: transparent;
-      stroke-width: 4;
+    /* 分支圓點 */
+    .junc-dot {
+      fill: #fff;
+      stroke: #94a3b8;
+      stroke-width: 2.5;
+      transition: stroke 0.2s, fill 0.2s, opacity 0.2s;
     }
-    .node.start-node .node-halo { stroke: #16a34a; fill: rgba(22, 163, 74, 0.1); }
-    .node.end-node .node-halo { stroke: var(--highlight); fill: rgba(239, 68, 68, 0.1); }
-    .node.mid-node .node-halo { stroke: #8b5cf6; fill: rgba(139, 92, 246, 0.12); }
+    .junc-dot.active {
+      fill: #fff;
+      stroke: var(--route-active);
+      stroke-width: 3;
+    }
+    .junc-dot.dimmed {
+      opacity: 0.35;
+    }
+
+    /* 節點 */
+    .node { cursor: pointer; transition: opacity 0.2s, filter 0.2s; }
+    .node.disabled { opacity: 0.35; cursor: default; filter: grayscale(100%); }
+    .node.dimmed { opacity: 0.26; filter: grayscale(100%); }
+    .node.full-locker { opacity: 0.45; }
+    .node.full-locker rect.body-box { stroke: var(--full-red); stroke-dasharray: 4, 3; fill: #fef2f2; }
+    .node.full-locker text { fill: var(--full-red); text-decoration: line-through; }
+
+    .node-halo { fill: none; stroke: transparent; stroke-width: 3.5; }
+    .node.start-node .node-halo { stroke: var(--start-green); fill: rgba(5, 150, 105, 0.08); }
+    .node.end-node .node-halo { stroke: var(--route-active); fill: rgba(2, 132, 199, 0.08); }
+    .node.mid-node .node-halo { stroke: var(--primary); fill: rgba(15, 76, 129, 0.1); }
+
+    .esc-tag { cursor: pointer; transition: opacity 0.2s, filter 0.2s; }
+    .esc-tag.dimmed { opacity: 0.3; filter: grayscale(100%); }
+
+    /* 置物櫃動態操作列 */
+    .locker-panel {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--route-active);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .locker-panel.hidden { display: none; }
+    .locker-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* 點擊邊線顯示的資訊框 */
     .edge-popup {
       margin-top: 12px;
       padding: 12px 16px;
-      background: #fff7ed;
-      border: 1px solid #fed7aa;
-      border-left: 5px solid var(--hsr-orange);
-      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
       font-size: 13px;
       display: flex;
       justify-content: space-between;
@@ -179,11 +227,11 @@
       gap: 10px;
     }
     .edge-steps-badge {
-      background: var(--hsr-orange);
+      background: var(--navy);
       color: #fff;
       padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
+      border-radius: 6px;
+      font-weight: 600;
       font-size: 12px;
       white-space: nowrap;
     }
@@ -191,14 +239,15 @@
     /* 下方導引總覽 */
     .guide-card {
       background: var(--card);
-      border-radius: 14px;
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
       padding: 16px;
       margin-top: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      border-left: 5px solid var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      border-left: 4px solid var(--route-active);
     }
-    .guide-card h2 { font-size: 15px; margin: 0 0 10px; }
-    .steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .guide-card h2 { font-size: 14px; font-weight: 700; margin: 0 0 10px; color: var(--navy); }
+    .steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
     .step-item {
       display: flex;
       gap: 10px;
@@ -208,61 +257,56 @@
       border-radius: 8px;
       font-size: 13px;
       cursor: pointer;
-      border: 1px solid transparent;
+      border: 1px solid var(--line-soft);
     }
-    .step-item:hover { border-color: #cbd5e1; background: #f1f5f9; }
+    .step-item:hover { background: #f1f5f9; border-color: var(--line); }
     .step-num {
       min-width: 22px;
       height: 22px;
       border-radius: 50%;
       background: var(--primary);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>台北車站室內導航 MVP</h1>
-      <div class="subtitle">起終點限定已有照片辨識的端點｜點擊地圖上的「路線邊」即可查看該段步數（待填入）</div>
+      <h1>台北車站室內導航系統</h1>
     </header>
 
     <!-- 控制列 -->
     <div class="panel">
       <div class="field">
-        <label for="startSelect">起點（VPR 辨識端點）</label>
-        <select id="startSelect" onchange="planRoute()">
-          <option value="M1">捷運 M1 出口（1F）</option>
+        <label for="startSelect">起點（已連線端點）</label>
+        <select id="startSelect" onchange="resetLockerAndPlan()">
           <option value="M3" selected>捷運 M3 出口（1F）</option>
           <option value="M8">捷運 M8 出口（1F）</option>
           <option value="HSR">高鐵閘門（B1）</option>
         </select>
       </div>
       <div class="field">
-        <label for="endSelect">終點（VPR 辨識端點）</label>
-        <select id="endSelect" onchange="planRoute()">
-          <option value="M1">捷運 M1 出口（1F）</option>
+        <label for="endSelect">終點（已連線端點）</label>
+        <select id="endSelect" onchange="resetLockerAndPlan()">
           <option value="M3">捷運 M3 出口（1F）</option>
           <option value="M8">捷運 M8 出口（1F）</option>
           <option value="HSR" selected>高鐵閘門（B1）</option>
         </select>
       </div>
 
-      <!-- 順路中繼點勾選 -->
       <div class="waypoints-box">
-        <div class="waypoints-title">順路經過中繼點（可複選）</div>
+        <div class="waypoints-title">順路中繼設施（可複選）</div>
         <div class="checkbox-group">
           <label class="checkbox-item">
             <input type="checkbox" id="chkWC" onchange="planRoute()" /> 七號公廁
           </label>
           <label class="checkbox-item">
-            <input type="checkbox" id="chkLocker" onchange="planRoute()" /> 置物櫃
+            <input type="checkbox" id="chkLocker" onchange="onToggleLocker()" /> 置物櫃（優先最近）
           </label>
         </div>
       </div>
@@ -271,148 +315,209 @@
       <button class="btn btn-secondary" onclick="swapPoints()">對調</button>
     </div>
 
-    <!-- 樓層切換 -->
-    <div class="floor-tabs">
-      <button class="tab active" onclick="switchFloor('all', this)">雙層並列顯示</button>
-      <button class="tab" onclick="switchFloor('1f', this)">只看 1F（捷運出口）</button>
-      <button class="tab" onclick="switchFloor('b1', this)">只看 B1（高鐵・設施）</button>
-    </div>
+    <!-- 單張整合剖面地圖 -->
+    <div class="map-card">
+      <div class="map-header">
+        <span class="legend-item"><span class="legend-line" style="background:#0284c7;"></span> 規劃路線</span>
+        <span class="legend-item"><span class="legend-line" style="background:#cbd5e1;"></span> 未經過路線</span>
+        <span class="legend-item"><span class="legend-line" style="background:#0f4c81;"></span> 手扶梯</span>
+        <span class="legend-item" style="margin-left:auto;">點擊地圖上的線段可查看步數與方向</span>
+      </div>
 
-    <!-- 1F 地圖 -->
-    <div id="floor-1f" class="floor-card">
-      <div class="floor-header"><span class="badge-1f">1F</span> 地面層／捷運出口</div>
-      <svg viewBox="0 0 800 155">
-        <!-- 1F 往 B1 跨層邊線 -->
-        <line id="edge-1f-M1-JUNC" class="edge dashed" x1="150" y1="88" x2="150" y2="155" />
-        <line class="edge-hit" x1="150" y1="88" x2="150" y2="155" onclick="showEdgeInfo('M1_JUNC')" />
-        <text x="160" y="130" class="edge-label">往 B1 匯流口</text>
+      <svg viewBox="0 0 1040 440">
+        <!-- 背景樓層區塊 -->
+        <rect x="0" y="0" width="1040" height="126" fill="#f8fafc" />
+        <rect x="14" y="12" width="126" height="22" rx="4" fill="#e2e8f0" />
+        <text x="77" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1F 地面層（M1–M8）</text>
 
-        <line id="edge-1f-M3-JUNC" class="edge dashed" x1="400" y1="88" x2="400" y2="155" />
-        <line class="edge-hit" x1="400" y1="88" x2="400" y2="155" onclick="showEdgeInfo('M3_JUNC')" />
-        <text x="410" y="130" class="edge-label">往 B1 匯流口</text>
+        <rect x="0" y="126" width="1040" height="314" fill="#f1f5f9" />
+        <rect x="14" y="140" width="96" height="22" rx="4" fill="#e2e8f0" />
+        <text x="62" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">B1 地下層</text>
 
-        <line id="edge-1f-M8-JUNC" class="edge dashed" x1="650" y1="88" x2="650" y2="155" />
-        <line class="edge-hit" x1="650" y1="88" x2="650" y2="155" onclick="showEdgeInfo('M8_JUNC')" />
-        <text x="660" y="130" class="edge-label">往 B1 匯流口</text>
+        <!-- 樓層虛線 -->
+        <line x1="0" y1="126" x2="1040" y2="126" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8,6" />
 
-        <!-- M1 捷運圖示節點 -->
-        <g id="node-M1" class="node" transform="translate(150, 58)">
-          <rect class="node-halo" x="-52" y="-34" width="104" height="68" rx="14" />
-          <circle cx="-22" cy="0" r="19" fill="#0070bd" />
-          <!-- 簡易捷運車頭 Icon -->
-          <rect x="-31" y="-10" width="18" height="17" rx="4" fill="#fff" />
-          <rect x="-28" y="-7" width="12" height="7" rx="1.5" fill="#0070bd" />
-          <circle cx="-26" cy="4" r="1.5" fill="#0070bd" />
-          <circle cx="-18" cy="4" r="1.5" fill="#0070bd" />
-          <text x="16" y="-2" text-anchor="middle" font-size="14" font-weight="800" fill="#0070bd">M1</text>
-          <text x="16" y="14" text-anchor="middle" font-size="10" fill="#64748b">捷運出口</text>
+        <!-- ===== 手扶梯（M8 在上、M3 在下） ===== -->
+        <polyline id="shaft-M8-ESC" class="esc-shaft" points="945,96 945,164 90,164 90,224" />
+        <polyline id="edge-M8-ESC" class="edge esc-core" points="945,96 945,164 90,164 90,224" />
+        <polyline class="edge-hit" points="945,96 945,164 90,164 90,224" onclick="showEdgeInfo('M8_ESC')" />
+        <g id="tag-M8-ESC" class="esc-tag" transform="translate(945, 126)" onclick="showEdgeInfo('M8_ESC')">
+          <rect x="-34" y="-12" width="68" height="24" rx="12" fill="#ffffff" stroke="#0f4c81" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c81">手扶梯</text>
         </g>
 
-        <!-- M3 捷運圖示節點 -->
-        <g id="node-M3" class="node" transform="translate(400, 58)">
-          <rect class="node-halo" x="-52" y="-34" width="104" height="68" rx="14" />
-          <circle cx="-22" cy="0" r="19" fill="#0070bd" />
-          <rect x="-31" y="-10" width="18" height="17" rx="4" fill="#fff" />
-          <rect x="-28" y="-7" width="12" height="7" rx="1.5" fill="#0070bd" />
-          <circle cx="-26" cy="4" r="1.5" fill="#0070bd" />
-          <circle cx="-18" cy="4" r="1.5" fill="#0070bd" />
-          <text x="16" y="-2" text-anchor="middle" font-size="14" font-weight="800" fill="#0070bd">M3</text>
-          <text x="16" y="14" text-anchor="middle" font-size="10" fill="#64748b">捷運出口</text>
+        <polyline id="shaft-M3-ESC" class="esc-shaft" points="310,96 310,186 24,186 24,320 90,320" />
+        <polyline id="edge-M3-ESC" class="edge esc-core" points="310,96 310,186 24,186 24,320 90,320" />
+        <polyline class="edge-hit" points="310,96 310,186 24,186 24,320 90,320" onclick="showEdgeInfo('M3_ESC')" />
+        <g id="tag-M3-ESC" class="esc-tag" transform="translate(310, 126)" onclick="showEdgeInfo('M3_ESC')">
+          <rect x="-34" y="-12" width="68" height="24" rx="12" fill="#ffffff" stroke="#0f4c81" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c81">手扶梯</text>
         </g>
 
-        <!-- M8 捷運圖示節點 -->
-        <g id="node-M8" class="node" transform="translate(650, 58)">
-          <rect class="node-halo" x="-52" y="-34" width="104" height="68" rx="14" />
-          <circle cx="-22" cy="0" r="19" fill="#0070bd" />
-          <rect x="-31" y="-10" width="18" height="17" rx="4" fill="#fff" />
-          <rect x="-28" y="-7" width="12" height="7" rx="1.5" fill="#0070bd" />
-          <circle cx="-26" cy="4" r="1.5" fill="#0070bd" />
-          <circle cx="-18" cy="4" r="1.5" fill="#0070bd" />
-          <text x="16" y="-2" text-anchor="middle" font-size="14" font-weight="800" fill="#0070bd">M8</text>
-          <text x="16" y="14" text-anchor="middle" font-size="10" fill="#64748b">捷運出口</text>
+        <!-- ===== B1 主幹與分支邊線 ===== -->
+        <polyline id="edge-M8-P_M3" class="edge" points="130,224 235,224 235,320" />
+        <polyline class="edge-hit" points="130,224 235,224 235,320" onclick="showEdgeInfo('ESC_M8_PM3')" />
+        <text id="lbl-ESC_M8_PM3" x="186" y="214" text-anchor="middle" class="edge-label">待補步數</text>
+
+        <line id="edge-M3-P_M3" class="edge" x1="130" y1="320" x2="235" y2="320" />
+        <line class="edge-hit" x1="130" y1="320" x2="235" y2="320" onclick="showEdgeInfo('ESC_M3_PM3')" />
+        <text id="lbl-ESC_M3_PM3" x="182" y="309" text-anchor="middle" class="edge-label">7-10 步</text>
+
+        <line id="edge-PM3-PL1" class="edge" x1="235" y1="320" x2="365" y2="320" />
+        <line class="edge-hit" x1="235" y1="320" x2="365" y2="320" onclick="showEdgeInfo('PM3_PL1')" />
+        <text id="lbl-PM3_PL1" x="300" y="309" text-anchor="middle" class="edge-label">50 步</text>
+
+        <line id="edge-PL1-L1" class="edge" x1="365" y1="320" x2="365" y2="244" />
+        <line class="edge-hit" x1="365" y1="320" x2="365" y2="244" onclick="showEdgeInfo('PL1_L1')" />
+
+        <line id="edge-PL1-STAIRS" class="edge" x1="365" y1="320" x2="485" y2="320" />
+        <line class="edge-hit" x1="365" y1="320" x2="485" y2="320" onclick="showEdgeInfo('PL1_STAIRS')" />
+
+        <line id="edge-STAIRS-PL2" class="edge" x1="485" y1="320" x2="605" y2="320" />
+        <line class="edge-hit" x1="485" y1="320" x2="605" y2="320" onclick="showEdgeInfo('STAIRS_PL2')" />
+
+        <line id="edge-PL2-L2" class="edge" x1="605" y1="320" x2="605" y2="244" />
+        <line class="edge-hit" x1="605" y1="320" x2="605" y2="244" onclick="showEdgeInfo('PL2_L2')" />
+
+        <line id="edge-PL2-PWC" class="edge" x1="605" y1="320" x2="710" y2="320" />
+        <line class="edge-hit" x1="605" y1="320" x2="710" y2="320" onclick="showEdgeInfo('PL2_PWC')" />
+        <text id="lbl-PL2_PWC" x="657" y="309" text-anchor="middle" class="edge-label">20 步</text>
+
+        <line id="edge-PWC-WC" class="edge" x1="710" y1="320" x2="710" y2="392" />
+        <line class="edge-hit" x1="710" y1="320" x2="710" y2="392" onclick="showEdgeInfo('PWC_WC')" />
+        <text id="lbl-PWC_WC" x="752" y="358" text-anchor="middle" class="edge-label">7-10 步右轉</text>
+
+        <line id="edge-PWC-PL3" class="edge" x1="710" y1="320" x2="815" y2="320" />
+        <line class="edge-hit" x1="710" y1="320" x2="815" y2="320" onclick="showEdgeInfo('PWC_PL3')" />
+
+        <line id="edge-PL3-L3" class="edge" x1="815" y1="320" x2="815" y2="244" />
+        <line class="edge-hit" x1="815" y1="320" x2="815" y2="244" onclick="showEdgeInfo('PL3_L3')" />
+
+        <line id="edge-PL3-HSR" class="edge" x1="815" y1="320" x2="904" y2="320" />
+        <line class="edge-hit" x1="815" y1="320" x2="904" y2="320" onclick="showEdgeInfo('PL3_HSR')" />
+        <text id="lbl-PL3_HSR" x="860" y="309" text-anchor="middle" class="edge-label">待補步數</text>
+
+        <!-- ===== 交叉分支圓點 ===== -->
+        <circle id="dot-P_M3" class="junc-dot" cx="235" cy="320" r="6" />
+        <circle id="dot-P_L1" class="junc-dot" cx="365" cy="320" r="6" />
+        <circle id="dot-P_L2" class="junc-dot" cx="605" cy="320" r="6" />
+        <circle id="dot-P_WC" class="junc-dot" cx="710" cy="320" r="6" />
+        <circle id="dot-P_L3" class="junc-dot" cx="815" cy="320" r="6" />
+
+        <!-- ===== 1F 節點（M1–M8） ===== -->
+        <g class="node disabled" transform="translate(58, 72)">
+          <circle cx="-16" cy="0" r="14" fill="#94a3b8" />
+          <rect x="-22" y="-7" width="12" height="12" rx="3" fill="#fff" />
+          <text x="14" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">M1</text>
         </g>
-      </svg>
-    </div>
-
-    <!-- B1 地圖 -->
-    <div id="floor-b1" class="floor-card">
-      <div class="floor-header"><span class="badge-b1">B1</span> 地下一層／轉乘通道・設施・高鐵閘門</div>
-      <svg viewBox="0 0 800 250">
-        <!-- 1F 連入 B1 匯流口 -->
-        <polyline id="edge-b1-M1-JUNC" class="edge dashed" points="150,0 150,95 215,95" />
-        <polyline class="edge-hit" points="150,0 150,95 215,95" onclick="showEdgeInfo('M1_JUNC')" />
-
-        <polyline id="edge-b1-M3-JUNC" class="edge dashed" points="400,0 400,32 250,32 250,65" />
-        <polyline class="edge-hit" points="400,0 400,32 250,32 250,65" onclick="showEdgeInfo('M3_JUNC')" />
-
-        <polyline id="edge-b1-M8-JUNC" class="edge dashed" points="650,0 650,48 275,48 275,65" />
-        <polyline class="edge-hit" points="650,0 650,48 275,48 275,65" onclick="showEdgeInfo('M8_JUNC')" />
-
-        <!-- 匯流口 <-> 樓梯/斜坡 -->
-        <line id="edge-JUNC-STAIRS" class="edge" x1="305" y1="95" x2="435" y2="95" />
-        <line class="edge-hit" x1="305" y1="95" x2="435" y2="95" onclick="showEdgeInfo('JUNC_STAIRS')" />
-        <text x="370" y="84" text-anchor="middle" class="edge-label">點擊看步數</text>
-
-        <!-- 樓梯/斜坡 <-> 高鐵閘門 -->
-        <line id="edge-STAIRS-HSR" class="edge" x1="535" y1="95" x2="640" y2="95" />
-        <line class="edge-hit" x1="535" y1="95" x2="640" y2="95" onclick="showEdgeInfo('STAIRS_HSR')" />
-        <text x="588" y="84" text-anchor="middle" class="edge-label">點擊看步數</text>
-
-        <!-- 樓梯/斜坡 <-> 七號公廁 -->
-        <polyline id="edge-STAIRS-WC" class="edge" points="465,122 465,175 405,175" />
-        <polyline class="edge-hit" points="465,122 465,175 405,175" onclick="showEdgeInfo('STAIRS_WC')" />
-
-        <!-- 樓梯/斜坡 <-> 置物櫃 -->
-        <polyline id="edge-STAIRS-LOCKER" class="edge" points="505,122 505,175 565,175" />
-        <polyline class="edge-hit" points="505,122 505,175 565,175" onclick="showEdgeInfo('STAIRS_LOCKER')" />
-
-        <!-- 節點：匯流分岔口 -->
-        <g id="node-JUNC" class="node" transform="translate(260, 95)">
-          <rect class="node-halo" x="-52" y="-32" width="104" height="64" rx="12" />
-          <rect x="-46" y="-26" width="92" height="52" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
-          <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">匯流分岔口</text>
-          <text x="0" y="12" text-anchor="middle" font-size="10" fill="#475569">共用主幹</text>
+        <g class="node disabled" transform="translate(184, 72)">
+          <circle cx="-16" cy="0" r="14" fill="#94a3b8" />
+          <rect x="-22" y="-7" width="12" height="12" rx="3" fill="#fff" />
+          <text x="14" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">M2</text>
+        </g>
+        <g id="node-M3" class="node" transform="translate(310, 72)" onclick="quickStart('M3')">
+          <rect class="node-halo" x="-46" y="-28" width="92" height="56" rx="12" />
+          <rect x="-42" y="-24" width="84" height="48" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" />
+          <circle cx="-16" cy="0" r="15" fill="#005792" />
+          <rect x="-22" y="-7" width="12" height="12" rx="3" fill="#fff" />
+          <rect x="-19" y="-4" width="6" height="4" rx="1" fill="#005792" />
+          <text x="18" y="4" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">M3</text>
+        </g>
+        <g class="node disabled" transform="translate(437, 72)">
+          <circle cx="-16" cy="0" r="14" fill="#94a3b8" />
+          <rect x="-22" y="-7" width="12" height="12" rx="3" fill="#fff" />
+          <text x="14" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">M4</text>
+        </g>
+        <g class="node disabled" transform="translate(564, 72)">
+          <circle cx="-16" cy="0" r="14" fill="#94a3b8" />
+          <rect x="-22" y="-7" width="12" height="12" rx="3" fill="#fff" />
+          <text x="14" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">M5</text>
+        </g>
+        <g class="node disabled" transform="translate(691, 72)">
+          <circle cx="-16" cy="0" r="14" fill="#94a3b8" />
+          <rect x="-22" y="-7" width="12" height="12" rx="3" fill="#fff" />
+          <text x="14" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">M6</text>
+        </g>
+        <g class="node disabled" transform="translate(818, 72)">
+          <circle cx="-16" cy="0" r="14" fill="#94a3b8" />
+          <rect x="-22" y="-7" width="12" height="12" rx="3" fill="#fff" />
+          <text x="14" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">M7</text>
+        </g>
+        <g id="node-M8" class="node" transform="translate(945, 72)" onclick="quickStart('M8')">
+          <rect class="node-halo" x="-46" y="-28" width="92" height="56" rx="12" />
+          <rect x="-42" y="-24" width="84" height="48" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" />
+          <circle cx="-16" cy="0" r="15" fill="#005792" />
+          <rect x="-22" y="-7" width="12" height="12" rx="3" fill="#fff" />
+          <rect x="-19" y="-4" width="6" height="4" rx="1" fill="#005792" />
+          <text x="18" y="4" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">M8</text>
         </g>
 
-        <!-- 節點：上樓梯／斜坡 -->
-        <g id="node-STAIRS" class="node" transform="translate(485, 95)">
+        <!-- ===== B1 節點 ===== -->
+        <g id="node-ESC_M8" class="node" transform="translate(90, 224)" onclick="showEdgeInfo('ESC_M8_PM3')">
+          <rect x="-40" y="-16" width="80" height="32" rx="6" fill="#fff" stroke="#0f4c81" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">M8 下梯處</text>
+        </g>
+
+        <g id="node-ESC_M3" class="node" transform="translate(90, 320)" onclick="showEdgeInfo('ESC_M3_PM3')">
+          <rect x="-40" y="-16" width="80" height="32" rx="6" fill="#fff" stroke="#0f4c81" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">M3 下梯處</text>
+        </g>
+
+        <g id="node-STAIRS" class="node" transform="translate(485, 320)">
+          <rect x="-46" y="-22" width="92" height="44" rx="8" fill="#fff" stroke="#334155" stroke-width="1.8" />
+          <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">樓梯／斜坡</text>
+        </g>
+
+        <g id="node-L1" class="node" transform="translate(365, 228)">
+          <rect class="node-halo" x="-52" y="-21" width="104" height="42" rx="21" />
+          <rect class="body-box" x="-48" y="-17" width="96" height="34" rx="17" fill="#fff" stroke="#475569" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">置物櫃 L1</text>
+        </g>
+
+        <g id="node-L2" class="node" transform="translate(605, 228)">
+          <rect class="node-halo" x="-52" y="-21" width="104" height="42" rx="21" />
+          <rect class="body-box" x="-48" y="-17" width="96" height="34" rx="17" fill="#fff" stroke="#475569" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">置物櫃 L2</text>
+        </g>
+
+        <g id="node-L3" class="node" transform="translate(815, 228)">
+          <rect class="node-halo" x="-52" y="-21" width="104" height="42" rx="21" />
+          <rect class="body-box" x="-48" y="-17" width="96" height="34" rx="17" fill="#fff" stroke="#475569" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">置物櫃 L3</text>
+        </g>
+
+        <g id="node-WC" class="node" transform="translate(710, 396)">
+          <rect class="node-halo" x="-52" y="-21" width="104" height="42" rx="21" />
+          <rect class="body-box" x="-48" y="-17" width="96" height="34" rx="17" fill="#fff" stroke="#475569" stroke-width="1.5" />
+          <text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">七號公廁</text>
+        </g>
+
+        <g id="node-HSR" class="node" transform="translate(956, 320)">
           <rect class="node-halo" x="-56" y="-32" width="112" height="64" rx="12" />
-          <rect x="-50" y="-26" width="100" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-          <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">樓梯／斜坡</text>
-          <text x="0" y="12" text-anchor="middle" font-size="10" fill="#b45309">設施交會點</text>
-        </g>
-
-        <!-- 節點：高鐵圖示 -->
-        <g id="node-HSR" class="node" transform="translate(695, 95)">
-          <rect class="node-halo" x="-60" y="-36" width="120" height="72" rx="14" />
-          <circle cx="-27" cy="0" r="20" fill="#ea580c" />
-          <!-- 簡易高鐵流線車頭 Icon -->
-          <path d="M-38,7 L-35,-6 Q-27,-12 -16,0 L-16,7 Z" fill="#fff" />
-          <line x1="-35" y1="2" x2="-17" y2="2" stroke="#ea580c" stroke-width="2" />
-          <text x="20" y="-2" text-anchor="middle" font-size="13" font-weight="800" fill="#ea580c">THSR</text>
-          <text x="20" y="14" text-anchor="middle" font-size="11" fill="#64748b">高鐵閘門</text>
-        </g>
-
-        <!-- 中繼點：七號公廁 -->
-        <g id="node-WC" class="node" transform="translate(345, 175)">
-          <rect class="node-halo" x="-62" y="-26" width="124" height="52" rx="26" />
-          <rect x="-56" y="-21" width="112" height="42" rx="21" fill="#d1fae5" stroke="#10b981" stroke-width="2" />
-          <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">🚻 七號公廁</text>
-        </g>
-
-        <!-- 中繼點：置物櫃 -->
-        <g id="node-LOCKER" class="node" transform="translate(625, 175)">
-          <rect class="node-halo" x="-62" y="-26" width="124" height="52" rx="26" />
-          <rect x="-56" y="-21" width="112" height="42" rx="21" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2" />
-          <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">🗄️ 置物櫃</text>
+          <rect x="-52" y="-28" width="104" height="56" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" />
+          <circle cx="-24" cy="0" r="17" fill="#c2410c" />
+          <path d="M-33,6 L-30,-4 Q-24,-10 -15,0 L-15,6 Z" fill="#fff" />
+          <line x1="-30" y1="2" x2="-16" y2="2" stroke="#c2410c" stroke-width="2" />
+          <text x="20" y="-2" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">THSR</text>
+          <text x="20" y="13" text-anchor="middle" font-size="10" fill="#64748b">高鐵閘門</text>
         </g>
       </svg>
 
-      <!-- 點擊邊線後的步數提示列 -->
+      <!-- 動態置物櫃狀態切換列 -->
+      <div id="lockerPanel" class="locker-panel hidden">
+        <div id="lockerStatusText">目前順路引導至：<strong>置物櫃 L1</strong></div>
+        <div class="locker-actions">
+          <button class="btn btn-success" onclick="lockerSuccess()">✅ 已放好，繼續往終點</button>
+          <button class="btn btn-danger" onclick="lockerFull()">❌ 這區滿了，換下一區</button>
+          <button class="btn btn-secondary" onclick="resetLockers()">重設</button>
+        </div>
+      </div>
+
+      <!-- 點擊邊線顯示資訊 -->
       <div id="edgePopup" class="edge-popup">
         <div>
           <strong id="edgePopupTitle">點擊地圖上任一段路線邊</strong>
-          <div id="edgePopupDesc" style="color:#7c2d12; margin-top:2px;">即可顯示該段路線的步數資訊。</div>
+          <div id="edgePopupDesc" style="color:#475569; margin-top:2px;">即可顯示該段路線的方向與步數資訊。</div>
         </div>
         <span id="edgePopupSteps" class="edge-steps-badge">＿ 步</span>
       </div>
@@ -427,100 +532,118 @@
 
   <script>
     const NODE_NAMES = {
-      M1: "捷運 M1 出口",
-      M3: "捷運 M3 出口",
-      M8: "捷運 M8 出口",
-      JUNC: "匯流分岔口",
+      M3: "捷運 M3 出口（1F）",
+      ESC_M3: "M3 下梯處（B1）",
+      M8: "捷運 M8 出口（1F）",
+      ESC_M8: "M8 下梯處（B1）",
+      P_M3: "M3/M8 匯流點",
+      P_L1: "L1 分支點",
       STAIRS: "樓梯／斜坡",
-      HSR: "B1 高鐵閘門",
+      P_L2: "L2 分支點",
+      P_WC: "公廁分支點",
+      P_L3: "L3 分支點",
       WC: "七號公廁",
-      LOCKER: "置物櫃"
+      L1: "置物櫃 L1",
+      L2: "置物櫃 L2",
+      L3: "置物櫃 L3",
+      HSR: "B1 高鐵閘門"
     };
 
-    // 邊線資料：steps 先留空，之後把實測步數填進去即可
+    const JUNCTION_DOTS = ["P_M3", "P_L1", "P_L2", "P_WC", "P_L3"];
+
     const EDGES = {
-      M1_JUNC: {
-        title: "M1 出口 ↔ 匯流分岔口",
-        desc: "跨層通道（1F → B1），點擊或實測後可補上詳細說明。",
-        steps: "", // ← 填入步數，例如 "45"
-        svgIds: ["edge-1f-M1-JUNC", "edge-b1-M1-JUNC"]
-      },
-      M3_JUNC: {
-        title: "M3 出口 ↔ 匯流分岔口",
-        desc: "上手扶梯 → 下手扶梯 → 直走至分岔口右轉。",
-        steps: "", // ← 填入步數，例如 "17"
-        svgIds: ["edge-1f-M3-JUNC", "edge-b1-M3-JUNC"]
-      },
-      M8_JUNC: {
-        title: "M8 出口 ↔ 匯流分岔口",
-        desc: "跨層通道（1F → B1），由負責組員補齊前段資訊。",
-        steps: "", // ← 填入步數
-        svgIds: ["edge-1f-M8-JUNC", "edge-b1-M8-JUNC"]
-      },
-      JUNC_STAIRS: {
-        title: "匯流分岔口 ↔ 樓梯／斜坡",
-        desc: "M3 / M8 匯流後的共用主幹通道。",
-        steps: "", // ← 填入步數，例如 "50"
-        svgIds: ["edge-JUNC-STAIRS"]
-      },
-      STAIRS_HSR: {
-        title: "樓梯／斜坡 ↔ B1 高鐵閘門",
-        desc: "通過樓梯／斜坡後往高鐵閘門方向。",
-        steps: "", // ← 填入步數
-        svgIds: ["edge-STAIRS-HSR"]
-      },
-      STAIRS_WC: {
-        title: "樓梯／斜坡 ↔ 七號公廁",
-        desc: "位於樓梯／斜坡附近的公廁分支。",
-        steps: "", // ← 填入步數
-        svgIds: ["edge-STAIRS-WC"]
-      },
-      STAIRS_LOCKER: {
-        title: "樓梯／斜坡 ↔ 置物櫃",
-        desc: "位於樓梯／斜坡附近的置物櫃分支。",
-        steps: "", // ← 填入步數
-        svgIds: ["edge-STAIRS-LOCKER"]
-      }
+      M8_ESC: { title: "M8 出口（1F）↔ M8 下梯處（B1）", desc: "搭乘手扶梯往返 1F 與 B1。", steps: "手扶梯", svgIds: ["edge-M8-ESC"], shaftId: "shaft-M8-ESC", tagId: "tag-M8-ESC" },
+      ESC_M8_PM3: { title: "M8 下梯處 → 匯流點", desc: "下 M8 手扶梯後步行至與 M3 匯流處（待組員補齊步數）。", steps: "", svgIds: ["edge-M8-P_M3"], labelId: "lbl-ESC_M8_PM3" },
+      M3_ESC: { title: "M3 出口（1F）↔ M3 下梯處（B1）", desc: "搭乘手扶梯往返 1F 與 B1。", steps: "手扶梯", svgIds: ["edge-M3-ESC"], shaftId: "shaft-M3-ESC", tagId: "tag-M3-ESC" },
+      ESC_M3_PM3: { title: "M3 下梯處 → 匯流點", desc: "下手扶梯後左轉直走 7-10 步到分岔口右轉。", steps: "7-10", svgIds: ["edge-M3-P_M3"], labelId: "lbl-ESC_M3_PM3" },
+      PM3_PL1: { title: "匯流點 → 樓梯前（L1 分支點）", desc: "（M3/M8 共用）於 B1 直走 50 步後抵達樓梯／斜坡前方。", steps: "50", svgIds: ["edge-PM3-PL1"], labelId: "lbl-PM3_PL1" },
+      PL1_L1: { title: "樓梯前 → 置物櫃 L1", desc: "位於樓梯／斜坡入口前的置物櫃區。", steps: "沿途", svgIds: ["edge-PL1-L1"] },
+      PL1_STAIRS: { title: "進入樓梯／斜坡", desc: "上樓梯或左轉走斜坡。", steps: "直行", svgIds: ["edge-PL1-STAIRS"] },
+      STAIRS_PL2: { title: "離開樓梯／斜坡 → L2 分支點", desc: "通過樓梯／斜坡後抵達 L2 分支處。", steps: "直行", svgIds: ["edge-STAIRS-PL2"] },
+      PL2_L2: { title: "樓梯後 → 置物櫃 L2", desc: "位於樓梯／斜坡後方的置物櫃區。", steps: "沿途", svgIds: ["edge-PL2-L2"] },
+      PL2_PWC: { title: "樓梯後 → 公廁分支點", desc: "出來後向十一點鐘方向（左前方）走 20 步。", steps: "20", svgIds: ["edge-PL2-PWC"], labelId: "lbl-PL2_PWC" },
+      PWC_WC: { title: "公廁分支點 ↔ 七號公廁", desc: "分岔直行 7-10 步 → 右轉即為七號公廁。", steps: "7-10", svgIds: ["edge-PWC-WC"], labelId: "lbl-PWC_WC" },
+      PWC_PL3: { title: "往高鐵主線（中段）", desc: "沿主線繼續往高鐵閘門方向前進。", steps: "直行", svgIds: ["edge-PWC-PL3"] },
+      PL3_L3: { title: "主線後半段 → 置物櫃 L3", desc: "往高鐵閘門方向通道沿途的置物櫃區。", steps: "沿途", svgIds: ["edge-PL3-L3"] },
+      PL3_HSR: { title: "L3 分支點 ↔ B1 高鐵閘門", desc: "沿主線繼續前往高鐵閘門（待組員補齊步數）。", steps: "", svgIds: ["edge-PL3-HSR"], labelId: "lbl-PL3_HSR" }
     };
 
-    // 無向鄰接表
     const GRAPH = {
-      M1: [{ to: "JUNC", edgeKey: "M1_JUNC" }],
-      M3: [{ to: "JUNC", edgeKey: "M3_JUNC" }],
-      M8: [{ to: "JUNC", edgeKey: "M8_JUNC" }],
-      JUNC: [
-        { to: "M1", edgeKey: "M1_JUNC" },
-        { to: "M3", edgeKey: "M3_JUNC" },
-        { to: "M8", edgeKey: "M8_JUNC" },
-        { to: "STAIRS", edgeKey: "JUNC_STAIRS" }
-      ],
-      STAIRS: [
-        { to: "JUNC", edgeKey: "JUNC_STAIRS" },
-        { to: "HSR", edgeKey: "STAIRS_HSR" },
-        { to: "WC", edgeKey: "STAIRS_WC" },
-        { to: "LOCKER", edgeKey: "STAIRS_LOCKER" }
-      ],
-      HSR: [{ to: "STAIRS", edgeKey: "STAIRS_HSR" }],
-      WC: [{ to: "STAIRS", edgeKey: "STAIRS_WC" }],
-      LOCKER: [{ to: "STAIRS", edgeKey: "STAIRS_LOCKER" }]
+      M8: [{ to: "ESC_M8", edgeKey: "M8_ESC" }],
+      ESC_M8: [{ to: "M8", edgeKey: "M8_ESC" }, { to: "P_M3", edgeKey: "ESC_M8_PM3" }],
+      M3: [{ to: "ESC_M3", edgeKey: "M3_ESC" }],
+      ESC_M3: [{ to: "M3", edgeKey: "M3_ESC" }, { to: "P_M3", edgeKey: "ESC_M3_PM3" }],
+      P_M3: [{ to: "ESC_M8", edgeKey: "ESC_M8_PM3" }, { to: "ESC_M3", edgeKey: "ESC_M3_PM3" }, { to: "P_L1", edgeKey: "PM3_PL1" }],
+      P_L1: [{ to: "P_M3", edgeKey: "PM3_PL1" }, { to: "L1", edgeKey: "PL1_L1" }, { to: "STAIRS", edgeKey: "PL1_STAIRS" }],
+      L1: [{ to: "P_L1", edgeKey: "PL1_L1" }],
+      STAIRS: [{ to: "P_L1", edgeKey: "PL1_STAIRS" }, { to: "P_L2", edgeKey: "STAIRS_PL2" }],
+      P_L2: [{ to: "STAIRS", edgeKey: "STAIRS_PL2" }, { to: "L2", edgeKey: "PL2_L2" }, { to: "P_WC", edgeKey: "PL2_PWC" }],
+      L2: [{ to: "P_L2", edgeKey: "PL2_L2" }],
+      P_WC: [{ to: "P_L2", edgeKey: "PL2_PWC" }, { to: "WC", edgeKey: "PWC_WC" }, { to: "P_L3", edgeKey: "PWC_PL3" }],
+      WC: [{ to: "P_WC", edgeKey: "PWC_WC" }],
+      P_L3: [{ to: "P_WC", edgeKey: "PWC_PL3" }, { to: "L3", edgeKey: "PL3_L3" }, { to: "HSR", edgeKey: "PL3_HSR" }],
+      L3: [{ to: "P_L3", edgeKey: "PL3_L3" }],
+      HSR: [{ to: "P_L3", edgeKey: "PL3_HSR" }]
     };
+
+    let fullLockers = new Set();
+    let lockerDone = false;
+
+    function getLockerOrder(start) {
+      return start === "HSR" ? ["L3", "L2", "L1"] : ["L1", "L2", "L3"];
+    }
+
+    function getTargetLocker(start) {
+      const order = getLockerOrder(start);
+      return order.find(id => !fullLockers.has(id)) || null;
+    }
+
+    function onToggleLocker() {
+      if (document.getElementById("chkLocker").checked) lockerDone = false;
+      planRoute();
+    }
+
+    function lockerFull() {
+      const start = document.getElementById("startSelect").value;
+      const cur = getTargetLocker(start);
+      if (cur) fullLockers.add(cur);
+      planRoute();
+    }
+
+    function lockerSuccess() {
+      lockerDone = true;
+      document.getElementById("chkLocker").checked = false;
+      planRoute();
+    }
+
+    function resetLockers() {
+      fullLockers.clear();
+      lockerDone = false;
+      planRoute();
+    }
+
+    function resetLockerAndPlan() {
+      fullLockers.clear();
+      lockerDone = false;
+      planRoute();
+    }
 
     function bfs(start, end) {
-      if (start === end) return { nodes: [start], edgeKeys: [] };
-      const queue = [{ node: start, nodes: [start], edgeKeys: [] }];
+      if (start === end) return { nodes: [start], steps: [] };
+      const queue = [{ node: start, nodes: [start], steps: [] }];
       const visited = new Set([start]);
       while (queue.length) {
         const cur = queue.shift();
         for (const next of GRAPH[cur.node] || []) {
           if (visited.has(next.to)) continue;
           const nodes = [...cur.nodes, next.to];
-          const edgeKeys = [...cur.edgeKeys, next.edgeKey];
-          if (next.to === end) return { nodes, edgeKeys };
+          const steps = [...cur.steps, { from: cur.node, to: next.to, edgeKey: next.edgeKey }];
+          if (next.to === end) return { nodes, steps };
           visited.add(next.to);
-          queue.push({ node: next.to, nodes, edgeKeys });
+          queue.push({ node: next.to, nodes, steps });
         }
       }
-      return { nodes: [], edgeKeys: [] };
+      return { nodes: [], steps: [] };
     }
 
     function showEdgeInfo(edgeKey) {
@@ -529,84 +652,142 @@
       document.getElementById("edgePopupTitle").textContent = info.title;
       document.getElementById("edgePopupDesc").textContent = info.desc;
       document.getElementById("edgePopupSteps").textContent =
-        info.steps ? `${info.steps} 步` : "＿ 步（待填入）";
+        info.steps ? (info.steps.includes("手扶梯") || info.steps.includes("直行") || info.steps.includes("沿途") ? info.steps : `${info.steps} 步`) : "＿ 步（待填入）";
+    }
+
+    function quickStart(nodeId) {
+      document.getElementById("startSelect").value = nodeId;
+      resetLockerAndPlan();
     }
 
     function planRoute() {
       const start = document.getElementById("startSelect").value;
       const end = document.getElementById("endSelect").value;
       const useWC = document.getElementById("chkWC").checked;
-      const useLocker = document.getElementById("chkLocker").checked;
+      const useLocker = document.getElementById("chkLocker").checked && !lockerDone;
 
-      // 組合路線停靠順序：起點 -> (中繼點們) -> 終點
+      const targetLocker = useLocker ? getTargetLocker(start) : null;
+
       const stops = [start];
+      if (useLocker && targetLocker && start !== "HSR") stops.push(targetLocker);
       if (useWC) stops.push("WC");
-      if (useLocker) stops.push("LOCKER");
+      if (useLocker && targetLocker && start === "HSR") stops.push(targetLocker);
       stops.push(end);
 
-      // 清除舊高亮
-      document.querySelectorAll(".edge").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".node").forEach(el => {
-        el.classList.remove("start-node", "end-node", "mid-node");
-      });
-
-      const allEdgeKeys = [];
-      for (let i = 0; i < stops.length - 1; i++) {
-        const seg = bfs(stops[i], stops[i + 1]);
-        allEdgeKeys.push(...seg.edgeKeys);
+      const lockerPanel = document.getElementById("lockerPanel");
+      const lockerText = document.getElementById("lockerStatusText");
+      if (useLocker) {
+        lockerPanel.classList.remove("hidden");
+        if (targetLocker) {
+          const fullMsg = fullLockers.size > 0 ? `（已排除客滿區：${[...fullLockers].join("、")}）` : "";
+          lockerText.innerHTML = `目前順路引導至：<strong>${NODE_NAMES[targetLocker]}</strong> ${fullMsg}`;
+        } else {
+          lockerText.innerHTML = `<strong style="color:#b91c1c;">此路線三區置物櫃（L1–L3）皆已標記客滿</strong>，請按重設或改走其他出口。`;
+        }
+      } else {
+        lockerPanel.classList.add("hidden");
       }
 
-      // 高亮端點與中繼點
+      const allNodes = new Set();
+      const allSteps = [];
+      for (let i = 0; i < stops.length - 1; i++) {
+        const seg = bfs(stops[i], stops[i + 1]);
+        seg.nodes.forEach(n => allNodes.add(n));
+        allSteps.push(...seg.steps);
+      }
+      allNodes.add(start);
+      allNodes.add(end);
+
+      const activeEdgeSet = new Set(allSteps.map(s => s.edgeKey));
+
+      Object.keys(NODE_NAMES).forEach(nodeId => {
+        const el = document.getElementById(`node-${nodeId}`);
+        if (!el) return;
+        el.classList.remove("start-node", "end-node", "mid-node", "dimmed", "full-locker");
+        if (fullLockers.has(nodeId)) {
+          el.classList.add("full-locker");
+        } else if (!allNodes.has(nodeId)) {
+          el.classList.add("dimmed");
+        }
+      });
+
+      JUNCTION_DOTS.forEach(dotId => {
+        const dotEl = document.getElementById(`dot-${dotId}`);
+        if (!dotEl) return;
+        dotEl.classList.remove("active", "dimmed");
+        dotEl.classList.add(allNodes.has(dotId) ? "active" : "dimmed");
+      });
+
       document.getElementById(`node-${start}`)?.classList.add("start-node");
       document.getElementById(`node-${end}`)?.classList.add("end-node");
       if (useWC) document.getElementById("node-WC")?.classList.add("mid-node");
-      if (useLocker) document.getElementById("node-LOCKER")?.classList.add("mid-node");
+      if (useLocker && targetLocker) document.getElementById(`node-${targetLocker}`)?.classList.add("mid-node");
 
-      // 高亮所有經過的邊
-      const uniqueEdges = [...new Set(allEdgeKeys)];
-      uniqueEdges.forEach(key => {
-        EDGES[key].svgIds.forEach(id => {
-          document.getElementById(id)?.classList.add("active");
+      Object.entries(EDGES).forEach(([key, edge]) => {
+        const isActive = activeEdgeSet.has(key);
+        edge.svgIds.forEach(id => {
+          const lineEl = document.getElementById(id);
+          if (!lineEl) return;
+          lineEl.classList.remove("active", "dimmed");
+          lineEl.classList.add(isActive ? "active" : "dimmed");
         });
+        if (edge.shaftId) document.getElementById(edge.shaftId)?.classList.toggle("dimmed", !isActive);
+        if (edge.tagId) document.getElementById(edge.tagId)?.classList.toggle("dimmed", !isActive);
+        if (edge.labelId) document.getElementById(edge.labelId)?.classList.toggle("dimmed", !isActive);
       });
 
-      // 更新文字導引清單
       const routeLabel = stops.map(s => NODE_NAMES[s]).join(" → ");
       document.getElementById("guideTitle").textContent = `規劃路線：${routeLabel}`;
       const stepsEl = document.getElementById("guideSteps");
 
-      if (allEdgeKeys.length === 0) {
+      if (allSteps.length === 0) {
         stepsEl.innerHTML = `<li class="step-item"><div class="step-num">✓</div><div>起終點相同，您已在 ${NODE_NAMES[start]}。</div></li>`;
         return;
       }
 
-      stepsEl.innerHTML = allEdgeKeys.map((key, idx) => {
-        const e = EDGES[key];
-        const stepTxt = e.steps ? `${e.steps} 步` : "＿ 步";
+      stepsEl.innerHTML = allSteps.map((s, idx) => {
+        const e = EDGES[s.edgeKey];
+        let title = e.title;
+        let desc = e.desc;
+
+        if (s.edgeKey === "PWC_WC") {
+          if (s.from === "P_WC" && s.to === "WC") {
+            title = "公廁分支點 → 七號公廁";
+            desc = "分岔直行 7-10 步 → 右轉即為七號公廁。";
+          } else if (s.from === "WC" && s.to === "P_WC") {
+            title = "七號公廁 → 公廁分支點";
+            desc = "離開公廁後左轉直行 7-10 步回到主線，繼續往目標前進。";
+          }
+        } else if (["PL1_L1", "PL2_L2", "PL3_L3"].includes(s.edgeKey)) {
+          const lockerName = NODE_NAMES[s.edgeKey.split("_")[1]];
+          if (s.to.startsWith("L")) {
+            title = `${NODE_NAMES[s.from]} → ${lockerName}`;
+          } else {
+            title = `${lockerName} → ${NODE_NAMES[s.to]}`;
+            desc = "放好物品後回到主線，繼續往目標前進。";
+          }
+        }
+
+        const stepTxt = e.steps
+          ? (e.steps.includes("手扶梯") || e.steps.includes("直行") || e.steps.includes("沿途") ? e.steps : `${e.steps} 步`)
+          : "＿ 步";
+
         return `
-          <li class="step-item" onclick="showEdgeInfo('${key}')">
+          <li class="step-item" onclick="showEdgeInfo('${s.edgeKey}')">
             <div class="step-num">${idx + 1}</div>
-            <div style="flex:1"><strong>${e.title}</strong> — ${e.desc}</div>
-            <span class="edge-steps-badge" style="background:#334155">${stepTxt}</span>
+            <div style="flex:1"><strong>${title}</strong> — ${desc}</div>
+            <span class="edge-steps-badge">${stepTxt}</span>
           </li>`;
       }).join("");
 
-      // 預設顯示第一段資訊
-      showEdgeInfo(allEdgeKeys[0]);
+      showEdgeInfo(allSteps[0].edgeKey);
     }
 
     function swapPoints() {
       const s = document.getElementById("startSelect");
       const e = document.getElementById("endSelect");
       [s.value, e.value] = [e.value, s.value];
-      planRoute();
-    }
-
-    function switchFloor(mode, btn) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("floor-1f").classList.toggle("hidden", mode === "b1");
-      document.getElementById("floor-b1").classList.toggle("hidden", mode === "1f");
+      resetLockerAndPlan();
     }
 
     planRoute();
